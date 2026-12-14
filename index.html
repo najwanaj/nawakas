@@ -673,8 +673,8 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         <div>
                             <label class="block text-xs font-medium text-slate-600 mb-1">Pemasukan Bulanan Bersih (Rp)</label>
-                            <input type="number" id="set-income" min="0" step="50000" required
-                                class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas focus:bg-white text-xs font-semibold tabular-nums focus:outline-none focus:border-obsidian">
+                            <input type="text" inputmode="numeric" id="set-income" autocomplete="off" placeholder="Contoh: 1.604.300" required
+                                class="currency-input w-full px-3 py-2 rounded-lg border border-hairline bg-canvas focus:bg-white text-xs font-semibold tabular-nums focus:outline-none focus:border-obsidian">
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Mulai Siklus (1–28)</label>
@@ -683,13 +683,13 @@
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-slate-600 mb-1">Ambang Cooling-Off 48 Jam (Rp)</label>
-                            <input type="number" id="set-threshold" min="10000" step="10000" required
-                                class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas focus:bg-white text-xs font-semibold tabular-nums focus:outline-none focus:border-obsidian">
+                            <input type="text" inputmode="numeric" id="set-threshold" autocomplete="off" placeholder="Contoh: 250.000" required
+                                class="currency-input w-full px-3 py-2 rounded-lg border border-hairline bg-canvas focus:bg-white text-xs font-semibold tabular-nums focus:outline-none focus:border-obsidian">
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-slate-600 mb-1">Uang Saku Mingguan Matriks (Rp)</label>
-                            <input type="number" id="set-weekly-allowance" min="0" step="25000" required
-                                class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas focus:bg-white text-xs font-semibold tabular-nums focus:outline-none focus:border-obsidian">
+                            <input type="text" inputmode="numeric" id="set-weekly-allowance" autocomplete="off" placeholder="Contoh: 500.000" required
+                                class="currency-input w-full px-3 py-2 rounded-lg border border-hairline bg-canvas focus:bg-white text-xs font-semibold tabular-nums focus:outline-none focus:border-obsidian">
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-slate-600 mb-1">Judul Header Laporan Excel</label>
@@ -803,8 +803,8 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">Pemasukan Bulanan Bersih (Rp)</label>
-                        <input type="number" id="ob-income" min="100000" step="50000" value="3000000" required
-                            class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas text-xs font-semibold tabular-nums focus:outline-none focus:border-obsidian">
+                        <input type="text" inputmode="numeric" id="ob-income" autocomplete="off" value="3.000.000" placeholder="Contoh: 1.604.300" required
+                            class="currency-input w-full px-3 py-2 rounded-lg border border-hairline bg-canvas text-xs font-semibold tabular-nums focus:outline-none focus:border-obsidian">
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Mulai Siklus (1–28)</label>
@@ -813,8 +813,8 @@
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">Uang Saku Mingguan Matriks (Rp)</label>
-                        <input type="number" id="ob-weekly-allowance" min="0" step="25000" value="500000" required
-                            class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas text-xs font-semibold tabular-nums focus:outline-none focus:border-obsidian">
+                        <input type="text" inputmode="numeric" id="ob-weekly-allowance" autocomplete="off" value="500.000" placeholder="Contoh: 375.500" required
+                            class="currency-input w-full px-3 py-2 rounded-lg border border-hairline bg-canvas text-xs font-semibold tabular-nums focus:outline-none focus:border-obsidian">
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-600 mb-1">Judul Laporan Excel</label>
@@ -833,13 +833,13 @@
                         </div>
                         <div>
                             <label class="block text-[11px] text-slate-500 mb-1">Target (Rp)</label>
-                            <input type="number" id="ob-goal-target" min="100000" step="100000" value="15000000" required
-                                class="w-full px-2.5 py-1.5 rounded-lg border border-hairline bg-white text-xs font-semibold tabular-nums">
+                            <input type="text" inputmode="numeric" id="ob-goal-target" autocomplete="off" value="15.000.000" required
+                                class="currency-input w-full px-2.5 py-1.5 rounded-lg border border-hairline bg-white text-xs font-semibold tabular-nums">
                         </div>
                         <div>
                             <label class="block text-[11px] text-slate-500 mb-1">Saldo Saat Ini (Rp)</label>
-                            <input type="number" id="ob-goal-current" min="0" step="50000" value="0" required
-                                class="w-full px-2.5 py-1.5 rounded-lg border border-hairline bg-white text-xs font-semibold tabular-nums">
+                            <input type="text" inputmode="numeric" id="ob-goal-current" autocomplete="off" value="0" required
+                                class="currency-input w-full px-2.5 py-1.5 rounded-lg border border-hairline bg-white text-xs font-semibold tabular-nums">
                         </div>
                     </div>
                 </div>
@@ -961,8 +961,8 @@
             <div class="space-y-3">
                 <div>
                     <label for="qd-amount" class="block text-xs font-medium text-slate-600 mb-1">Nominal Setoran (Rp)</label>
-                    <input type="number" id="qd-amount" min="1000" step="10000" placeholder="100000"
-                        class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas text-sm font-semibold tabular-nums focus:outline-none focus:border-obsidian">
+                    <input type="text" inputmode="numeric" id="qd-amount" autocomplete="off" placeholder="Contoh: 125.500"
+                        class="currency-input w-full px-3 py-2 rounded-lg border border-hairline bg-canvas text-sm font-semibold tabular-nums focus:outline-none focus:border-obsidian">
                 </div>
                 <div>
                     <label for="qd-note" class="block text-xs font-medium text-slate-600 mb-1">Keterangan (Opsional)</label>
@@ -1182,6 +1182,15 @@
         function parseFormattedNumber(str) {
             if (!str) return 0;
             return parseInt(String(str).replace(/[^0-9]/g, ''), 10) || 0;
+        }
+
+        // Format angka rupiah bebas (mendukung nominal ganjil/presisi seperti 1.604.300)
+        function formatCurrencyInputValue(raw, allowZero = true) {
+            const digits = String(raw ?? '').replace(/[^0-9]/g, '');
+            if (!digits) return '';
+            const num = parseInt(digits, 10);
+            if (num === 0) return allowZero ? '0' : '';
+            return num.toLocaleString('id-ID');
         }
 
         function escapeHtml(str) {
@@ -2733,7 +2742,7 @@
 
         function submitQuickDeposit() {
             const goalId = document.getElementById('qd-goal-id').value;
-            const amount = Math.round(Number(document.getElementById('qd-amount').value) || 0);
+            const amount = parseFormattedNumber(document.getElementById('qd-amount').value);
             const note = document.getElementById('qd-note').value.trim() || 'Setoran tabungan';
             if (amount <= 0) {
                 showToast('Masukkan nominal setoran yang valid.', 'error');
@@ -2830,10 +2839,10 @@
             applyBrandLogo();
             const cfg = appState.config;
 
-            document.getElementById('set-income').value = cfg.monthlyIncome;
+            document.getElementById('set-income').value = formatCurrencyInputValue(cfg.monthlyIncome, true);
             document.getElementById('set-cycle-day').value = cfg.cycleStartDate;
-            document.getElementById('set-threshold').value = cfg.impulsiveThreshold;
-            document.getElementById('set-weekly-allowance').value = cfg.weeklyAllowance;
+            document.getElementById('set-threshold').value = formatCurrencyInputValue(cfg.impulsiveThreshold, true);
+            document.getElementById('set-weekly-allowance').value = formatCurrencyInputValue(cfg.weeklyAllowance, true);
             document.getElementById('set-report-title').value = cfg.reportTitle;
             document.getElementById('set-saldo-label').value = cfg.saldoLabel;
 
@@ -2899,9 +2908,10 @@
             if (cont.querySelector('.text-slate-400')) cont.innerHTML = '';
             const div = document.createElement('div');
             div.className = 'fixed-row grid grid-cols-12 gap-2 items-center';
+            const fmtAmt = formatCurrencyInputValue(amount, false);
             div.innerHTML = `
                 <input type="text" placeholder="Nama (misal: Kos)" value="${escapeHtml(name)}" class="fixed-name col-span-6 px-2.5 py-1.5 rounded-lg border border-hairline bg-canvas text-xs">
-                <input type="number" placeholder="Nominal" min="0" step="10000" value="${amount}" class="fixed-amt col-span-4 px-2.5 py-1.5 rounded-lg border border-hairline bg-canvas text-xs tabular-nums">
+                <input type="text" inputmode="numeric" autocomplete="off" placeholder="Nominal" value="${fmtAmt}" class="currency-input fixed-amt col-span-4 px-2.5 py-1.5 rounded-lg border border-hairline bg-canvas text-xs tabular-nums">
                 <button type="button" onclick="this.parentElement.remove()" class="col-span-2 py-1.5 rounded-lg border border-hairline text-[11px] text-crimsonMuted hover:bg-rose-50 cursor-pointer">Hapus</button>
             `;
             cont.appendChild(div);
@@ -2913,10 +2923,12 @@
             const div = document.createElement('div');
             div.className = 'goal-row grid grid-cols-12 gap-2 items-center';
             div.setAttribute('data-goal-id', gId);
+            const fmtTarget = formatCurrencyInputValue(target, true);
+            const fmtBase = formatCurrencyInputValue(base, true);
             div.innerHTML = `
                 <input type="text" placeholder="Nama Tujuan" value="${escapeHtml(name)}" required class="goal-name col-span-4 px-2.5 py-1.5 rounded-lg border border-hairline bg-canvas text-xs font-medium">
-                <input type="number" placeholder="Target (Rp)" min="0" step="100000" value="${target}" required class="goal-target col-span-3 px-2.5 py-1.5 rounded-lg border border-hairline bg-canvas text-xs tabular-nums">
-                <input type="number" placeholder="Saldo Awal" min="0" step="50000" value="${base}" required class="goal-base col-span-3 px-2.5 py-1.5 rounded-lg border border-hairline bg-canvas text-xs tabular-nums">
+                <input type="text" inputmode="numeric" autocomplete="off" placeholder="Target (Rp)" value="${fmtTarget}" required class="currency-input goal-target col-span-3 px-2.5 py-1.5 rounded-lg border border-hairline bg-canvas text-xs tabular-nums">
+                <input type="text" inputmode="numeric" autocomplete="off" placeholder="Saldo Awal" value="${fmtBase}" required class="currency-input goal-base col-span-3 px-2.5 py-1.5 rounded-lg border border-hairline bg-canvas text-xs tabular-nums">
                 <button type="button" onclick="removeSettingsGoalRow(this)" class="col-span-2 py-1.5 rounded-lg border border-hairline text-[11px] text-crimsonMuted hover:bg-rose-50 cursor-pointer">Hapus</button>
             `;
             cont.appendChild(div);
@@ -3021,13 +3033,22 @@
 
         document.getElementById('onboarding-form').addEventListener('submit', e => {
             e.preventDefault();
-            const income = Math.round(Number(document.getElementById('ob-income').value) || 0);
+            const income = parseFormattedNumber(document.getElementById('ob-income').value);
             const cycleDay = Math.min(28, Math.max(1, Number(document.getElementById('ob-cycle-day').value) || 1));
-            const weeklyAllowance = Math.round(Number(document.getElementById('ob-weekly-allowance').value) || 500000);
+            const weeklyAllowance = parseFormattedNumber(document.getElementById('ob-weekly-allowance').value);
             const reportTitle = document.getElementById('ob-report-title').value.trim() || 'DETAIL PENGELUARAN HARIAN NAJWAN';
             const gName = document.getElementById('ob-goal-name').value.trim() || 'Dana Darurat';
-            const gTarget = Math.round(Number(document.getElementById('ob-goal-target').value) || 15000000);
-            const gBase = Math.round(Number(document.getElementById('ob-goal-current').value) || 0);
+            const gTarget = parseFormattedNumber(document.getElementById('ob-goal-target').value);
+            const gBase = parseFormattedNumber(document.getElementById('ob-goal-current').value);
+
+            if (income <= 0) {
+                showToast('Masukkan pemasukan bulanan lebih dari Rp 0.', 'error');
+                return;
+            }
+            if (gTarget <= 0) {
+                showToast('Masukkan target tujuan keuangan lebih dari Rp 0.', 'error');
+                return;
+            }
 
             appState.initialized = true;
             appState.config = {
@@ -3050,10 +3071,10 @@
                 showToast('Jumlah rasio alokasi harus tepat 100%.', 'error');
                 return;
             }
-            const income = Math.round(Number(document.getElementById('set-income').value) || 0);
+            const income = parseFormattedNumber(document.getElementById('set-income').value);
             const cycleDay = Math.min(28, Math.max(1, Number(document.getElementById('set-cycle-day').value) || 1));
-            const threshold = Math.round(Number(document.getElementById('set-threshold').value) || 250000);
-            const weeklyAllowance = Math.round(Number(document.getElementById('set-weekly-allowance').value) || 0);
+            const threshold = parseFormattedNumber(document.getElementById('set-threshold').value);
+            const weeklyAllowance = parseFormattedNumber(document.getElementById('set-weekly-allowance').value);
             const reportTitle = document.getElementById('set-report-title').value.trim() || 'DETAIL PENGELUARAN HARIAN NAJWAN';
             const saldoLabel = document.getElementById('set-saldo-label').value.trim() || 'SALDO JAJAN DAN UANG MAKAN';
 
@@ -3064,7 +3085,7 @@
             const fixedExpenses = [];
             document.querySelectorAll('#set-fixed-list .fixed-row').forEach(row => {
                 const name = row.querySelector('.fixed-name').value.trim();
-                const amount = Math.round(Number(row.querySelector('.fixed-amt').value) || 0);
+                const amount = parseFormattedNumber(row.querySelector('.fixed-amt').value);
                 if (name && amount > 0) fixedExpenses.push({ name, amount });
             });
 
@@ -3072,8 +3093,8 @@
             document.querySelectorAll('#set-goals-list .goal-row').forEach(row => {
                 const id = row.getAttribute('data-goal-id');
                 const name = row.querySelector('.goal-name').value.trim();
-                const targetAmount = Math.round(Number(row.querySelector('.goal-target').value) || 0);
-                const baseAccumulated = Math.round(Number(row.querySelector('.goal-base').value) || 0);
+                const targetAmount = parseFormattedNumber(row.querySelector('.goal-target').value);
+                const baseAccumulated = parseFormattedNumber(row.querySelector('.goal-base').value);
                 if (name) goals.push({ id, name, targetAmount, baseAccumulated });
             });
 
@@ -3098,6 +3119,14 @@
             saveState();
             renderAll();
             showToast('Pengaturan berhasil disimpan.', 'success');
+        });
+
+        // Delegasi pemformatan otomatis titik ribuan untuk semua input .currency-input
+        document.addEventListener('input', e => {
+            if (e.target && e.target.classList.contains('currency-input')) {
+                const allowZero = e.target.id !== 'qd-amount';
+                e.target.value = formatCurrencyInputValue(e.target.value, allowZero);
+            }
         });
 
         document.getElementById('tx-amount').addEventListener('input', e => {
