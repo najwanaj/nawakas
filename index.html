@@ -14,6 +14,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- ExcelJS untuk ekspor Excel terformat (.xlsx) dengan border, merge cells & formula aktif -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+    <!-- Supabase JS v2 untuk Cloud Sync lintas perangkat (opsional, offline-first) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,6 +129,13 @@
                     </nav>
 
                     <div class="flex items-center gap-2">
+                        <button type="button" id="header-cloud-btn" onclick="openCloudModal()"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg bg-white hover:bg-canvas text-slate-600 border border-hairline text-xs font-medium transition cursor-pointer"
+                            title="Status Sinkronisasi Cloud (HP & Laptop)">
+                            <span id="header-cloud-dot" class="w-2 h-2 rounded-full bg-slate-300 shrink-0"></span>
+                            <span id="header-cloud-label" class="hidden sm:inline">Lokal</span>
+                        </button>
+
                         <button type="button" onclick="exportExcelWorkbook()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-canvas text-obsidian border border-hairline text-xs font-semibold transition cursor-pointer" title="Unduh Laporan Excel (.xlsx)">
                             <svg class="w-3.5 h-3.5 text-emeraldMuted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
@@ -760,6 +769,28 @@
                 </form>
             </section>
 
+            <!-- 2B. CLOUD SYNC LINTAS PERANGKAT (SUPABASE) -->
+            <section class="bg-white rounded-xl border border-hairline p-6 shadow-subtle space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="font-display text-sm font-bold text-obsidian">Cloud Sync Lintas Perangkat (Supabase)</h2>
+                            <span id="settings-cloud-badge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-canvas text-slate-500 border border-hairline">Belum Terhubung</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5">Sinkronkan otomatis transaksi, target tabungan, dan pengaturan antara HP dan laptop secara real-time.</p>
+                    </div>
+                    <button type="button" onclick="openCloudModal()" class="px-3.5 py-2 rounded-lg bg-obsidian hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer self-start sm:self-auto shrink-0">
+                        Kelola Cloud Sync
+                    </button>
+                </div>
+
+                <div id="settings-cloud-summary" class="p-4 rounded-lg bg-canvas border border-hairline text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        Mode saat ini: <strong class="text-obsidian">Penyimpanan Lokal Browser</strong>. Hubungkan proyek Supabase gratis Anda agar data HP &amp; laptop selalu sama.
+                    </div>
+                </div>
+            </section>
+
             <!-- 3. DATA & CADANGAN -->
             <section class="bg-white rounded-xl border border-hairline p-6 shadow-subtle space-y-4">
                 <div>
@@ -841,11 +872,11 @@
                             <input type="text" inputmode="numeric" id="ob-goal-current" autocomplete="off" value="0" required
                                 class="currency-input w-full px-2.5 py-1.5 rounded-lg border border-hairline bg-white text-xs font-semibold tabular-nums">
                         </div>
-                    </div>
-                </div>
-
-                <div class="flex justify-end pt-2">
-                    <button type="submit" class="px-5 py-2.5 rounded-lg bg-obsidian hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-hairline">
+                    <button type="button" onclick="openCloudModal(true)" class="text-xs font-semibold text-emeraldMuted hover:underline cursor-pointer">
+                        Sudah punya data di Cloud? Masuk &amp; Tarik Data
+                    </button>
+                    <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-obsidian hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
                         Mulai Gunakan NawaKas
                     </button>
                 </div>
@@ -992,13 +1023,117 @@
     </div>
 
     <!-- ===================================================================== -->
+    <!-- MODAL 7: CLOUD SYNC (SUPABASE)                                        -->
+    <!-- ===================================================================== -->
+    <div id="cloud-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/70 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-xl max-w-md w-full border border-hairline shadow-xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="px-6 py-4 bg-obsidian text-white flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-semibold uppercase tracking-widest text-emerald-400">Multi-Device Sync</span>
+                    <h3 class="font-display text-sm font-bold mt-0.5">Cloud Sync Supabase</h3>
+                </div>
+                <button type="button" onclick="closeCloudModal()" class="text-slate-400 hover:text-white cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4 overflow-y-auto">
+                <!-- Panel Saat Belum Login -->
+                <div id="cloud-auth-view" class="space-y-4">
+                    <div class="space-y-3 p-3.5 rounded-lg bg-canvas border border-hairline">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold text-obsidian">1. Koneksi Proyek Supabase</span>
+                            <span id="cloud-cfg-status" class="text-[10px] text-slate-400">Wajib diisi 1x per perangkat</span>
+                        </div>
+                        <div>
+                            <label for="sb-url-input" class="block text-[11px] font-medium text-slate-600 mb-1">Project URL</label>
+                            <input type="url" id="sb-url-input" placeholder="https://xxxx.supabase.co" autocomplete="off"
+                                class="w-full px-3 py-2 rounded-lg border border-hairline bg-white text-xs font-mono text-obsidian focus:outline-none focus:border-obsidian">
+                        </div>
+                        <div>
+                            <label for="sb-key-input" class="block text-[11px] font-medium text-slate-600 mb-1">Anon / Publishable Key</label>
+                            <input type="text" id="sb-key-input" placeholder="eyJhbGciOiJIUzI1NiIs..." autocomplete="off"
+                                class="w-full px-3 py-2 rounded-lg border border-hairline bg-white text-xs font-mono text-obsidian focus:outline-none focus:border-obsidian">
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <span class="block text-[11px] font-bold text-obsidian">2. Akun Pribadi Anda (RLS Privat)</span>
+                        <div>
+                            <label for="sb-email-input" class="block text-[11px] font-medium text-slate-600 mb-1">Email</label>
+                            <input type="email" id="sb-email-input" placeholder="nama@email.com" autocomplete="email"
+                                class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas focus:bg-white text-xs text-obsidian focus:outline-none focus:border-obsidian">
+                        </div>
+                        <div>
+                            <label for="sb-pass-input" class="block text-[11px] font-medium text-slate-600 mb-1">Password (min. 6 karakter)</label>
+                            <input type="password" id="sb-pass-input" placeholder="••••••••" autocomplete="current-password"
+                                class="w-full px-3 py-2 rounded-lg border border-hairline bg-canvas focus:bg-white text-xs text-obsidian focus:outline-none focus:border-obsidian">
+                        </div>
+                    </div>
+
+                    <div id="cloud-auth-msg" class="hidden p-3 rounded-lg text-xs border"></div>
+
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <button type="button" id="sb-login-btn" onclick="handleCloudLogin()" class="py-2.5 px-3 rounded-lg bg-obsidian hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
+                            Masuk &amp; Sinkron
+                        </button>
+                        <button type="button" id="sb-signup-btn" onclick="handleCloudSignUp()" class="py-2.5 px-3 rounded-lg bg-white hover:bg-canvas text-obsidian border border-hairline text-xs font-semibold transition cursor-pointer">
+                            Daftar Akun Baru
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel Saat Sudah Terhubung -->
+                <div id="cloud-connected-view" class="hidden space-y-4">
+                    <div class="p-4 rounded-lg bg-emerald-50/70 border border-emerald-200 space-y-1.5 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-emeraldMuted">Sinkronisasi Otomatis Aktif</span>
+                            <span class="px-2 py-0.5 rounded-full bg-white text-emeraldMuted border border-emerald-200 text-[10px] font-semibold">Realtime</span>
+                        </div>
+                        <div class="text-slate-700">Akun: <strong id="cloud-user-email" class="text-obsidian">-</strong></div>
+                        <div class="text-[11px] text-slate-500 tabular-nums">Terakhir sinkron: <strong id="cloud-last-sync-text" class="text-obsidian">-</strong></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-2">
+                        <button type="button" onclick="smartSyncWithCloud(true)" class="w-full py-2.5 px-4 rounded-lg bg-obsidian hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
+                            Sinkronkan Sekarang
+                        </button>
+                        <button type="button" onclick="copyDeviceSetupLink()" class="w-full py-2.5 px-4 rounded-lg bg-white hover:bg-canvas text-obsidian border border-hairline text-xs font-semibold transition cursor-pointer">
+                            Salin Link Setup Cepat untuk HP / Perangkat Lain
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 pt-2 border-t border-hairline">
+                        <button type="button" onclick="confirmForcePushCloud()" class="py-2 px-3 rounded-lg bg-canvas hover:bg-slate-200/70 text-slate-700 border border-hairline text-[11px] font-semibold transition cursor-pointer">
+                            Kirim Lokal &rarr; Cloud
+                        </button>
+                        <button type="button" onclick="confirmForcePullCloud()" class="py-2 px-3 rounded-lg bg-canvas hover:bg-slate-200/70 text-slate-700 border border-hairline text-[11px] font-semibold transition cursor-pointer">
+                            Tarik Cloud &rarr; Lokal
+                        </button>
+                    </div>
+
+                    <div class="pt-2 border-t border-hairline flex justify-end">
+                        <button type="button" onclick="handleCloudLogout()" class="px-3.5 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-crimsonMuted border border-rose-200 text-xs font-semibold transition cursor-pointer">
+                            Putuskan &amp; Keluar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
     <!-- LOGIKA APLIKASI NAWAKAS                                               -->
     <!-- ===================================================================== -->
     <script>
         const DEFAULT_LOGO_DATA_URL = 'data:image/jpeg;base64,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';
 
         const STORAGE_KEY = 'nawakas_state_v1';
+        const CLOUD_CFG_KEY = 'nawakas_supabase_cfg_v1';
         const LEGACY_KEYS = ['nawakas_state_v2', 'kendalikas_state_v2', 'kendalikas_state_v1', 'kendalikas_prod_v1'];
+        // Opsional: Anda bisa mengisi URL & Anon Key Supabase di sini agar otomatis terisi di semua perangkat
+        const DEFAULT_SUPABASE_URL = '';
+        const DEFAULT_SUPABASE_ANON_KEY = '';
         const MONTHS_ID_UPPER = ['JANUARI', 'FEBRUARI', 'MARET', 'APRIL', 'MEI', 'JUNI', 'JULI', 'AGUSTUS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DESEMBER'];
         const MONTHS_ID_SHORT = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
         const DAYS_ID_UPPER = ['SENIN', 'SELASA', 'RABU', 'KAMIS', 'JUMAT', 'SABTU', 'MINGGU'];
@@ -1012,12 +1147,22 @@
         let emergencyOverrideActive = false;
         let countdownTimer = null;
 
+        // State Cloud Sync (Supabase)
+        let supabaseClient = null;
+        let cloudUser = null;
+        let cloudRealtimeChannel = null;
+        let cloudPushTimer = null;
+        let cloudSyncState = 'local'; // 'local' | 'syncing' | 'synced' | 'offline' | 'error'
+        let cloudLastSyncAt = null;
+        let isApplyingRemoteState = false;
+
         // ==========================================
         // 1. STATE, MIGRASI & PERSISTENSI
         // ==========================================
         function createDefaultState() {
             return {
                 initialized: false,
+                updatedAt: null,
                 config: {
                     monthlyIncome: 0,
                     cycleStartDate: 1,
@@ -1067,13 +1212,524 @@
                 }
                 if (raw) {
                     appState = normalizeState(JSON.parse(raw));
-                    saveState();
+                    saveState(true);
                 } else {
                     appState = createDefaultState();
                 }
             } catch (err) {
                 console.error('Gagal memuat state:', err);
                 appState = createDefaultState();
+            }
+        }
+
+        function saveState(skipCloudPush = false) {
+            try {
+                if (!isApplyingRemoteState && !skipCloudPush) {
+                    appState.updatedAt = new Date().toISOString();
+                }
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                if (!skipCloudPush && !isApplyingRemoteState && cloudUser && supabaseClient) {
+                    scheduleCloudPush();
+                }
+            } catch (err) {
+                showToast('Gagal menyimpan data ke penyimpanan lokal.', 'error');
+            }
+        }
+
+        // ==========================================
+        // 1A. CLOUD SYNC ENGINE (SUPABASE)
+        // ==========================================
+        function getStoredCloudConfig() {
+            try {
+                const raw = localStorage.getItem(CLOUD_CFG_KEY);
+                const parsed = raw ? JSON.parse(raw) : {};
+                return {
+                    url: (parsed.url || DEFAULT_SUPABASE_URL || '').trim(),
+                    key: (parsed.key || DEFAULT_SUPABASE_ANON_KEY || '').trim()
+                };
+            } catch (e) {
+                return { url: DEFAULT_SUPABASE_URL, key: DEFAULT_SUPABASE_ANON_KEY };
+            }
+        }
+
+        function saveCloudConfig(url, key) {
+            try {
+                localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({
+                    url: String(url || '').trim().replace(/\/+$/, ''),
+                    key: String(key || '').trim()
+                }));
+            } catch (e) {
+                console.error('Gagal menyimpan konfigurasi cloud:', e);
+            }
+        }
+
+        // Membaca tautan setup cepat (#sb_url=...&sb_key=...) lalu membersihkan hash URL
+        function parseCloudConfigFromHash() {
+            try {
+                const hash = window.location.hash || '';
+                if (!hash.includes('sb_url=') || !hash.includes('sb_key=')) return false;
+                const params = new URLSearchParams(hash.replace(/^#/, ''));
+                const url = (params.get('sb_url') || '').trim();
+                const key = (params.get('sb_key') || '').trim();
+                if (url && key) {
+                    saveCloudConfig(url, key);
+                    if (window.history && window.history.replaceState) {
+                        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+                    }
+                    return true;
+                }
+            } catch (e) {
+                console.error(e);
+            }
+            return false;
+        }
+
+        function ensureSupabaseClient(urlOverride = null, keyOverride = null) {
+            if (typeof window.supabase === 'undefined' || !window.supabase.createClient) {
+                return null;
+            }
+            const cfg = getStoredCloudConfig();
+            const url = (urlOverride !== null ? urlOverride : cfg.url).trim().replace(/\/+$/, '');
+            const key = (keyOverride !== null ? keyOverride : cfg.key).trim();
+            if (!url || !key) return null;
+
+            if (supabaseClient && supabaseClient.__nwUrl === url && supabaseClient.__nwKey === key) {
+                return supabaseClient;
+            }
+            const client = window.supabase.createClient(url, key, {
+                auth: {
+                    persistSession: true,
+                    autoRefreshToken: true,
+                    detectSessionInUrl: false
+                }
+            });
+            client.__nwUrl = url;
+            client.__nwKey = key;
+            supabaseClient = client;
+            return supabaseClient;
+        }
+
+        function updateCloudStatusUI(state = cloudSyncState) {
+            cloudSyncState = state;
+            const dot = document.getElementById('header-cloud-dot');
+            const label = document.getElementById('header-cloud-label');
+            const setBadge = document.getElementById('settings-cloud-badge');
+            const setSummary = document.getElementById('settings-cloud-summary');
+            const lastText = cloudLastSyncAt
+                ? new Date(cloudLastSyncAt).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' })
+                : 'Belum pernah';
+
+            const map = {
+                local:   { dot: 'bg-slate-300', lbl: 'Lokal', badge: 'Belum Terhubung', badgeCls: 'bg-canvas text-slate-500 border-hairline' },
+                syncing: { dot: 'bg-amber-400 animate-pulse', lbl: 'Sinkron...', badge: 'Menyinkronkan...', badgeCls: 'bg-amber-50 text-amberMuted border-amber-200' },
+                synced:  { dot: 'bg-emerald-500', lbl: 'Tersinkron', badge: 'Tersinkron', badgeCls: 'bg-emerald-50 text-emeraldMuted border-emerald-200' },
+                offline: { dot: 'bg-amber-500', lbl: 'Offline', badge: 'Offline (Lokal)', badgeCls: 'bg-amber-50 text-amberMuted border-amber-200' },
+                error:   { dot: 'bg-rose-500', lbl: 'Gagal Sync', badge: 'Perlu Cek Koneksi', badgeCls: 'bg-rose-50 text-crimsonMuted border-rose-200' }
+            };
+            const st = map[state] || map.local;
+
+            if (dot) dot.className = `w-2 h-2 rounded-full shrink-0 ${st.dot}`;
+            if (label) label.textContent = st.lbl;
+            if (setBadge) {
+                setBadge.textContent = st.badge;
+                setBadge.className = `px-2 py-0.5 rounded-full text-[10px] font-semibold border ${st.badgeCls}`;
+            }
+
+            if (setSummary) {
+                if (cloudUser) {
+                    setSummary.innerHTML = `
+                        <div>
+                            Terhubung sebagai <strong class="text-obsidian">${escapeHtml(cloudUser.email)}</strong>
+                            <span class="text-slate-400 mx-1">&bull;</span>
+                            <span class="tabular-nums">Sinkron terakhir: <strong class="text-obsidian">${lastText}</strong></span>
+                        </div>
+                        <button type="button" onclick="smartSyncWithCloud(true)" class="px-3 py-1.5 rounded-md bg-white hover:bg-obsidian hover:text-white border border-hairline text-[11px] font-semibold text-obsidian transition cursor-pointer shrink-0">
+                            Sinkron Sekarang
+                        </button>
+                    `;
+                } else {
+                    setSummary.innerHTML = `
+                        <div>
+                            Mode saat ini: <strong class="text-obsidian">Penyimpanan Lokal Browser</strong>. Hubungkan proyek Supabase gratis Anda agar data HP &amp; laptop selalu sama.
+                        </div>
+                    `;
+                }
+            }
+
+            // Sinkronkan tampilan isi modal jika sedang terbuka
+            const authView = document.getElementById('cloud-auth-view');
+            const connView = document.getElementById('cloud-connected-view');
+            if (authView && connView) {
+                if (cloudUser) {
+                    authView.classList.add('hidden');
+                    connView.classList.remove('hidden');
+                    const emailEl = document.getElementById('cloud-user-email');
+                    const syncEl = document.getElementById('cloud-last-sync-text');
+                    if (emailEl) emailEl.textContent = cloudUser.email || '-';
+                    if (syncEl) syncEl.textContent = lastText;
+                } else {
+                    connView.classList.add('hidden');
+                    authView.classList.remove('hidden');
+                }
+            }
+        }
+
+        function setCloudAuthMessage(msg, type = 'error') {
+            const el = document.getElementById('cloud-auth-msg');
+            if (!el) return;
+            if (!msg) {
+                el.classList.add('hidden');
+                return;
+            }
+            const styles = {
+                error: 'bg-rose-50 border-rose-200 text-crimsonMuted',
+                success: 'bg-emerald-50 border-emerald-200 text-emeraldMuted',
+                info: 'bg-amber-50 border-amber-200 text-amberMuted'
+            };
+            el.className = `p-3 rounded-lg text-xs border ${styles[type] || styles.info}`;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        function openCloudModal(fromOnboarding = false) {
+            const cfg = getStoredCloudConfig();
+            document.getElementById('sb-url-input').value = cfg.url || '';
+            document.getElementById('sb-key-input').value = cfg.key || '';
+            setCloudAuthMessage('');
+            updateCloudStatusUI();
+            if (fromOnboarding) {
+                document.getElementById('cloud-cfg-status').textContent = cfg.url ? 'URL & Key sudah terisi otomatis' : 'Tempel URL & Key Supabase Anda';
+            }
+            const modal = document.getElementById('cloud-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCloudModal() {
+            const modal = document.getElementById('cloud-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function scheduleCloudPush() {
+            if (cloudPushTimer) clearTimeout(cloudPushTimer);
+            updateCloudStatusUI('syncing');
+            cloudPushTimer = setTimeout(() => {
+                pushLocalToCloud(true);
+            }, 850);
+        }
+
+        async function pushLocalToCloud(silent = false) {
+            if (!supabaseClient || !cloudUser) return false;
+            if (!navigator.onLine) {
+                updateCloudStatusUI('offline');
+                return false;
+            }
+            try {
+                updateCloudStatusUI('syncing');
+                const nowIso = appState.updatedAt || new Date().toISOString();
+                appState.updatedAt = nowIso;
+                const { error } = await supabaseClient
+                    .from('nawakas_data')
+                    .upsert({
+                        user_id: cloudUser.id,
+                        payload: appState,
+                        updated_at: nowIso
+                    }, { onConflict: 'user_id' });
+                if (error) throw error;
+                cloudLastSyncAt = nowIso;
+                updateCloudStatusUI('synced');
+                if (!silent) showToast('Data lokal berhasil dikirim ke Cloud.', 'success');
+                return true;
+            } catch (err) {
+                console.error('Push cloud gagal:', err);
+                updateCloudStatusUI(navigator.onLine ? 'error' : 'offline');
+                if (!silent) showToast('Gagal mengirim ke Cloud: ' + (err.message || 'Cek koneksi/tabel Supabase'), 'error');
+                return false;
+            }
+        }
+
+        function applyRemotePayload(remotePayload, remoteUpdatedAt) {
+            isApplyingRemoteState = true;
+            try {
+                appState = normalizeState(remotePayload);
+                appState.updatedAt = remoteUpdatedAt || appState.updatedAt || new Date().toISOString();
+                if (appState.initialized) {
+                    closeOnboardingModal();
+                }
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                applyBrandLogo();
+                renderAll();
+                cloudLastSyncAt = appState.updatedAt;
+                updateCloudStatusUI('synced');
+            } finally {
+                isApplyingRemoteState = false;
+            }
+        }
+
+        async function smartSyncWithCloud(showFeedback = false, forceDirection = null) {
+            if (!supabaseClient || !cloudUser) return;
+            if (!navigator.onLine) {
+                updateCloudStatusUI('offline');
+                if (showFeedback) showToast('Sedang offline. Sinkronisasi akan berjalan saat internet aktif.', 'warning');
+                return;
+            }
+            try {
+                updateCloudStatusUI('syncing');
+                const { data, error } = await supabaseClient
+                    .from('nawakas_data')
+                    .select('payload, updated_at')
+                    .eq('user_id', cloudUser.id)
+                    .maybeSingle();
+
+                if (error) throw error;
+
+                if (forceDirection === 'push') {
+                    await pushLocalToCloud(!showFeedback);
+                    return;
+                }
+                if (forceDirection === 'pull') {
+                    if (data && data.payload && Object.keys(data.payload).length > 0) {
+                        applyRemotePayload(data.payload, data.updated_at);
+                        if (showFeedback) showToast('Data Cloud berhasil ditarik ke perangkat ini.', 'success');
+                    } else {
+                        updateCloudStatusUI('synced');
+                        if (showFeedback) showToast('Belum ada data tersimpan di Cloud.', 'info');
+                    }
+                    return;
+                }
+
+                // Mode otomatis cerdas: bandingkan status inisialisasi & timestamp updatedAt
+                const hasCloudData = Boolean(data && data.payload && data.payload.initialized);
+                const hasLocalData = Boolean(appState && appState.initialized);
+
+                if (hasCloudData && !hasLocalData) {
+                    applyRemotePayload(data.payload, data.updated_at);
+                    if (showFeedback) showToast('Data dari Cloud berhasil dipulihkan!', 'success');
+                } else if (!hasCloudData && hasLocalData) {
+                    await pushLocalToCloud(true);
+                    if (showFeedback) showToast('Data lokal berhasil dicadangkan ke Cloud!', 'success');
+                } else if (hasCloudData && hasLocalData) {
+                    const remoteMs = new Date(data.updated_at || data.payload.updatedAt || 0).getTime();
+                    const localMs = new Date(appState.updatedAt || 0).getTime();
+                    if (remoteMs > localMs + 1000) {
+                        applyRemotePayload(data.payload, data.updated_at);
+                        if (showFeedback) showToast('Data terbaru dari perangkat lain berhasil disinkronkan.', 'success');
+                    } else if (localMs > remoteMs + 1000) {
+                        await pushLocalToCloud(true);
+                        if (showFeedback) showToast('Perubahan lokal terbaru berhasil dikirim ke Cloud.', 'success');
+                    } else {
+                        cloudLastSyncAt = new Date().toISOString();
+                        updateCloudStatusUI('synced');
+                        if (showFeedback) showToast('Data perangkat ini sudah paling mutakhir.', 'info');
+                    }
+                } else {
+                    cloudLastSyncAt = new Date().toISOString();
+                    updateCloudStatusUI('synced');
+                }
+            } catch (err) {
+                console.error('Sinkronisasi gagal:', err);
+                updateCloudStatusUI(navigator.onLine ? 'error' : 'offline');
+                if (showFeedback) showToast('Gagal sinkronisasi: ' + (err.message || 'Pastikan tabel nawakas_data sudah dibuat'), 'error');
+            }
+        }
+
+        function subscribeCloudRealtime() {
+            if (!supabaseClient || !cloudUser) return;
+            unsubscribeCloudRealtime();
+            try {
+                cloudRealtimeChannel = supabaseClient
+                    .channel('nawakas_sync_' + cloudUser.id)
+                    .on('postgres_changes', {
+                        event: '*',
+                        schema: 'public',
+                        table: 'nawakas_data',
+                        filter: `user_id=eq.${cloudUser.id}`
+                    }, payload => {
+                        const row = payload && payload.new;
+                        if (!row || !row.payload) return;
+                        const remoteMs = new Date(row.updated_at || row.payload.updatedAt || 0).getTime();
+                        const localMs = new Date(appState.updatedAt || 0).getTime();
+                        if (remoteMs > localMs + 1000) {
+                            applyRemotePayload(row.payload, row.updated_at);
+                            showToast('Data diperbarui otomatis dari perangkat lain.', 'info');
+                        }
+                    })
+                    .subscribe();
+            } catch (e) {
+                console.warn('Realtime subscription dilewati:', e);
+            }
+        }
+
+        function unsubscribeCloudRealtime() {
+            if (cloudRealtimeChannel && supabaseClient) {
+                try { supabaseClient.removeChannel(cloudRealtimeChannel); } catch (e) {}
+                cloudRealtimeChannel = null;
+            }
+        }
+
+        async function handleCloudLogin() {
+            const url = document.getElementById('sb-url-input').value.trim();
+            const key = document.getElementById('sb-key-input').value.trim();
+            const email = document.getElementById('sb-email-input').value.trim();
+            const password = document.getElementById('sb-pass-input').value;
+
+            if (!url || !key) {
+                setCloudAuthMessage('Isi Project URL dan Anon Key Supabase terlebih dahulu.', 'error');
+                return;
+            }
+            if (!email || !password) {
+                setCloudAuthMessage('Isi email dan password akun Anda.', 'error');
+                return;
+            }
+
+            saveCloudConfig(url, key);
+            const client = ensureSupabaseClient(url, key);
+            if (!client) {
+                setCloudAuthMessage('Library Supabase gagal dimuat. Pastikan koneksi internet aktif.', 'error');
+                return;
+            }
+
+            setCloudAuthMessage('Menghubungkan & memeriksa akun...', 'info');
+            try {
+                const { data, error } = await client.auth.signInWithPassword({ email, password });
+                if (error) throw error;
+                cloudUser = data.user;
+                document.getElementById('sb-pass-input').value = '';
+                setCloudAuthMessage('');
+                updateCloudStatusUI('syncing');
+                await smartSyncWithCloud(true);
+                subscribeCloudRealtime();
+                closeCloudModal();
+            } catch (err) {
+                setCloudAuthMessage(err.message || 'Gagal masuk. Periksa email, password, atau URL Supabase.', 'error');
+            }
+        }
+
+        async function handleCloudSignUp() {
+            const url = document.getElementById('sb-url-input').value.trim();
+            const key = document.getElementById('sb-key-input').value.trim();
+            const email = document.getElementById('sb-email-input').value.trim();
+            const password = document.getElementById('sb-pass-input').value;
+
+            if (!url || !key) {
+                setCloudAuthMessage('Isi Project URL dan Anon Key Supabase terlebih dahulu.', 'error');
+                return;
+            }
+            if (!email || password.length < 6) {
+                setCloudAuthMessage('Masukkan email valid dan password minimal 6 karakter.', 'error');
+                return;
+            }
+
+            saveCloudConfig(url, key);
+            const client = ensureSupabaseClient(url, key);
+            if (!client) {
+                setCloudAuthMessage('Library Supabase gagal dimuat. Periksa koneksi internet.', 'error');
+                return;
+            }
+
+            setCloudAuthMessage('Mendaftarkan akun baru...', 'info');
+            try {
+                const { data, error } = await client.auth.signUp({ email, password });
+                if (error) throw error;
+                if (data.session && data.user) {
+                    cloudUser = data.user;
+                    document.getElementById('sb-pass-input').value = '';
+                    setCloudAuthMessage('');
+                    await smartSyncWithCloud(true);
+                    subscribeCloudRealtime();
+                    closeCloudModal();
+                } else {
+                    setCloudAuthMessage('Akun terdaftar! Cek inbox email Anda untuk verifikasi (atau nonaktifkan "Confirm email" di Supabase Auth agar bisa langsung masuk).', 'success');
+                }
+            } catch (err) {
+                setCloudAuthMessage(err.message || 'Gagal mendaftar akun baru.', 'error');
+            }
+        }
+
+        async function handleCloudLogout() {
+            unsubscribeCloudRealtime();
+            if (supabaseClient) {
+                try { await supabaseClient.auth.signOut(); } catch (e) {}
+            }
+            cloudUser = null;
+            cloudLastSyncAt = null;
+            updateCloudStatusUI('local');
+            closeCloudModal();
+            showToast('Cloud Sync diputuskan. Data lokal tetap tersimpan di browser ini.', 'info');
+        }
+
+        function confirmForcePushCloud() {
+            openConfirmModal(
+                'Timpa Data Cloud dengan Data Lokal?',
+                'Seluruh data di server Cloud akan diganti dengan data yang ada di perangkat ini sekarang.',
+                () => smartSyncWithCloud(true, 'push'),
+                'Ya, Kirim ke Cloud'
+            );
+        }
+
+        function confirmForcePullCloud() {
+            openConfirmModal(
+                'Timpa Data Lokal dengan Data Cloud?',
+                'Seluruh data di browser perangkat ini akan diganti dengan data yang tersimpan di server Cloud.',
+                () => smartSyncWithCloud(true, 'pull'),
+                'Ya, Tarik dari Cloud'
+            );
+        }
+
+        function copyDeviceSetupLink() {
+            const cfg = getStoredCloudConfig();
+            if (!cfg.url || !cfg.key) {
+                showToast('Konfigurasi Supabase belum tersimpan.', 'error');
+                return;
+            }
+            const base = window.location.origin + window.location.pathname;
+            const setupUrl = `${base}#sb_url=${encodeURIComponent(cfg.url)}&sb_key=${encodeURIComponent(cfg.key)}`;
+            const ta = document.createElement('textarea');
+            ta.value = setupUrl;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Link setup cepat disalin! Buka link ini di HP Anda, lalu cukup masuk dengan Email & Password.', 'success');
+            } catch (e) {
+                showToast('Gagal menyalin link setup.', 'error');
+            }
+            ta.remove();
+        }
+
+        async function initCloudSyncOnStartup() {
+            const importedFromHash = parseCloudConfigFromHash();
+            const cfg = getStoredCloudConfig();
+            if (!cfg.url || !cfg.key) {
+                updateCloudStatusUI('local');
+                return;
+            }
+            const client = ensureSupabaseClient(cfg.url, cfg.key);
+            if (!client) {
+                updateCloudStatusUI(navigator.onLine ? 'local' : 'offline');
+                return;
+            }
+
+            try {
+                const { data } = await client.auth.getSession();
+                if (data && data.session && data.session.user) {
+                    cloudUser = data.session.user;
+                    updateCloudStatusUI('syncing');
+                    await smartSyncWithCloud(false);
+                    subscribeCloudRealtime();
+                } else {
+                    updateCloudStatusUI('local');
+                    if (importedFromHash) {
+                        openCloudModal(true);
+                        setCloudAuthMessage('Koneksi Supabase siap! Silakan masukkan Email & Password Anda untuk menarik data.', 'success');
+                    }
+                }
+            } catch (err) {
+                console.error('Init Cloud Sync gagal:', err);
+                updateCloudStatusUI(navigator.onLine ? 'error' : 'offline');
             }
         }
 
@@ -3014,12 +3670,19 @@
         }
 
         function executeFullReset() {
+            unsubscribeCloudRealtime();
+            if (supabaseClient && cloudUser) {
+                try { supabaseClient.auth.signOut(); } catch (e) {}
+            }
+            cloudUser = null;
+            cloudLastSyncAt = null;
             localStorage.removeItem(STORAGE_KEY);
             appState = createDefaultState();
             applyBrandLogo();
+            updateCloudStatusUI('local');
             renderAll();
             openOnboardingModal();
-            showToast('Seluruh data aplikasi telah direset.', 'info');
+            showToast('Data lokal direset & Cloud Sync diputuskan agar cadangan cloud tetap aman.', 'info');
         }
 
         // ==========================================
@@ -3249,6 +3912,24 @@
             }
             renderAll();
             startLiveCountdown();
+            initCloudSyncOnStartup();
+        });
+
+        // Sinkronisasi otomatis saat kembali membuka tab atau saat internet menyala kembali
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && cloudUser && supabaseClient) {
+                smartSyncWithCloud(false);
+            }
+        });
+        window.addEventListener('online', () => {
+            if (cloudUser && supabaseClient) {
+                smartSyncWithCloud(false);
+            }
+        });
+        window.addEventListener('offline', () => {
+            if (cloudUser) {
+                updateCloudStatusUI('offline');
+            }
         });
     </script>
 </body>
