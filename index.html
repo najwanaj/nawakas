@@ -8,8 +8,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="description" content="NawaKas — Sistem rem anggaran otomatis, rekap matriks mingguan, ekspor ExcelJS (.xlsx), dan Cloud Sync Supabase.">
     <title>NawaKas — Personal Finance &amp; Cashflow Audit</title>
-    <link id="app-favicon" rel="icon" href="logo.jpg">
-    <link id="app-apple-icon" rel="apple-touch-icon" href="logo.jpg">
+    <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111318'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='26'%3ENW%3C/text%3E%3C/svg%3E">
+    <link id="app-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111318'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='26'%3ENW%3C/text%3E%3C/svg%3E">
 
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -17,18 +17,18 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
     <!-- Supabase JS v2 untuk Cloud Sync lintas perangkat (opsional, offline-first) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <!-- Font Greycliff CF (lokal jika diunggah) + Outfit sebagai padanan geometris Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif']
+                        sans: ['Greycliff CF', 'Outfit', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['Greycliff CF', 'Outfit', 'system-ui', '-apple-system', 'sans-serif']
                     },
                     colors: {
                         canvas: '#F8F9FA',
@@ -48,13 +48,43 @@
     </script>
 
     <style>
+        /* Memuat file lokal Greycliff CF secara otomatis bila tersedia di repositori */
+        @font-face {
+            font-family: 'Greycliff CF';
+            src: local('Greycliff CF Regular'), local('GreycliffCF-Regular'), url('GreycliffCF-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Greycliff CF';
+            src: local('Greycliff CF Medium'), local('GreycliffCF-Medium'), url('GreycliffCF-Medium.woff2') format('woff2');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Greycliff CF';
+            src: local('Greycliff CF Demi Bold'), local('GreycliffCF-DemiBold'), url('GreycliffCF-DemiBold.woff2') format('woff2');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Greycliff CF';
+            src: local('Greycliff CF Bold'), local('GreycliffCF-Bold'), url('GreycliffCF-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
         body {
-            font-family: 'Inter', system-ui, sans-serif;
+            font-family: 'Greycliff CF', 'Outfit', system-ui, sans-serif;
             background-color: #F8F9FA;
             color: #111318;
         }
         .font-display {
-            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+            font-family: 'Greycliff CF', 'Outfit', system-ui, sans-serif;
         }
         .tabular-nums {
             font-variant-numeric: tabular-nums;
@@ -63,6 +93,29 @@
         .logo-portrait {
             object-fit: cover;
             object-position: 50% 38%;
+        }
+        /* Animasi Intro & Maskot Kasi */
+        @keyframes kasiFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        @keyframes kasiPop {
+            0% { transform: scale(0.86) translateY(8px); opacity: 0; }
+            65% { transform: scale(1.03) translateY(-2px); opacity: 1; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        @keyframes bubbleIn {
+            0% { transform: translateY(8px) scale(0.95); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .kasi-float {
+            animation: kasiFloat 3.2s ease-in-out infinite;
+        }
+        .kasi-pop {
+            animation: kasiPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .kasi-bubble-anim {
+            animation: bubbleIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         /* Sticky columns untuk tabel matriks mingguan di layar mobile */
         .sticky-col-no {
@@ -96,8 +149,34 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-obsidian selection:text-white">
 
-    <!-- Container Notifikasi Toast -->
-    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] sm:w-full pointer-events-none"></div>
+    <!-- Container Notifikasi Toast (di atas agar tidak bertabrakan dengan Maskot Kasi) -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] sm:w-full pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- INTRO SPLASH PEMBUKA APLIKASI                                         -->
+    <!-- ===================================================================== -->
+    <div id="app-intro-overlay" onclick="finishIntroSplash()" class="fixed inset-0 z-[70] flex items-center justify-center bg-obsidian text-white transition-opacity duration-500 cursor-pointer select-none">
+        <div class="text-center px-6 space-y-4 max-w-sm">
+            <div class="flex items-center justify-center gap-3">
+                <div class="relative w-14 h-14 rounded-2xl overflow-hidden border border-white/20 bg-white/10 flex items-center justify-center shadow-lg">
+                    <img id="intro-logo-img" alt="Logo NawaKas" class="hidden w-full h-full logo-portrait" onerror="handleLogoFallback(this)">
+                    <span class="logo-fallback text-white font-display font-bold text-base tracking-wider">NW</span>
+                </div>
+                <div class="w-16 h-16 flex items-center justify-center kasi-float">
+                    <img id="intro-kasi-img" src="kasi_senang.png" alt="Kasi" class="w-full h-full object-contain drop-shadow-md" onerror="handleKasiImgError(this, 'senang')">
+                    <div class="kasi-svg-fallback hidden w-full h-full"></div>
+                </div>
+            </div>
+            <div class="space-y-1">
+                <div class="font-display text-2xl font-bold tracking-tight">NawaKas</div>
+                <p id="intro-greeting-text" class="text-sm text-emerald-300 font-medium tracking-wide">Cashflow &amp; Discipline</p>
+            </div>
+            <div class="w-36 h-1 bg-white/15 rounded-full mx-auto overflow-hidden">
+                <div id="intro-progress-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-1000" style="width: 15%;"></div>
+            </div>
+            <p class="text-[11px] text-slate-400">Ketuk di mana saja untuk lanjut</p>
+        </div>
+    </div>
 
     <!-- ===================================================================== -->
     <!-- HEADER MINIMALIS & NAVIGASI 3 TAB                                     -->
@@ -105,18 +184,18 @@
     <header class="bg-white border-b border-hairline sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3.5 gap-3">
-                <!-- Identitas Brand + Logo Foto dengan Fallback Monogram NW -->
+                <!-- Identitas Brand + Logo Kustom Opsional dengan Default Monogram NW -->
                 <div class="flex items-center gap-3.5">
                     <div class="relative w-[38px] h-[38px] rounded-xl overflow-hidden border border-gray-200 shadow-xs shrink-0 bg-obsidian flex items-center justify-center">
-                        <img id="header-logo-img" src="logo.jpg" alt="Logo NawaKas" class="w-full h-full logo-portrait select-none" onerror="handleLogoFallback(this)">
-                        <span class="logo-fallback hidden text-white font-display font-bold text-xs tracking-wider select-none">NW</span>
+                        <img id="header-logo-img" alt="Logo NawaKas" class="hidden w-full h-full logo-portrait select-none" onerror="handleLogoFallback(this)">
+                        <span class="logo-fallback text-white font-display font-bold text-xs tracking-wider select-none">NW</span>
                     </div>
                     <div class="min-w-0">
                         <div class="flex items-center gap-2.5">
                             <h1 class="font-display text-base font-bold tracking-tight text-obsidian">NawaKas</h1>
                             <span id="header-cycle-pill" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-canvas text-slate-600 border border-hairline tabular-nums">Hari 1/30</span>
                         </div>
-                        <p class="text-[11px] text-slate-500 tracking-wide">Cashflow &amp; Discipline</p>
+                        <p id="header-subtitle" class="text-[11px] text-slate-500 tracking-wide">Cashflow &amp; Discipline</p>
                     </div>
                 </div>
 
@@ -164,7 +243,7 @@
     <!-- ===================================================================== -->
     <!-- KONTEN UTAMA (3 TAB)                                                  -->
     <!-- ===================================================================== -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28">
 
         <!-- ================================================================= -->
         <!-- TAB 1: DASBOR & KONTROL ANGGARAN                                  -->
@@ -649,18 +728,37 @@
             <!-- 2. IDENTITAS & LOGO APLIKASI -->
             <section class="bg-white rounded-xl border border-hairline p-6 shadow-subtle space-y-4">
                 <div>
-                    <h2 class="font-display text-sm font-bold text-obsidian">Identitas &amp; Logo Aplikasi</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Unggah foto pribadi Anda sebagai logo &amp; favicon aplikasi (tersimpan aman di perangkat/Cloud Sync Anda), atau letakkan file <code class="px-1 py-0.5 rounded bg-canvas border border-hairline text-[11px]">logo.jpg</code> di repositori GitHub Pages.</p>
+                    <h2 class="font-display text-sm font-bold text-obsidian">Identitas, Profil &amp; Maskot Kasi</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Atur nama panggilan untuk sapaan Kasi, foto logo aplikasi, serta status tampilan maskot pengingat.</p>
                 </div>
+
+                <!-- Pengaturan Nama Panggilan & Toggle Maskot Kasi -->
+                <div class="p-4 rounded-lg bg-canvas border border-hairline grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+                    <div class="sm:col-span-6">
+                        <label for="cfg-nickname" class="block text-xs font-medium text-slate-600 mb-1.5">Nama Panggilan (Dipanggil oleh Kasi)</label>
+                        <input type="text" id="cfg-nickname" maxlength="24" placeholder="Contoh: Najwan"
+                            class="w-full px-3.5 py-2 rounded-lg border border-hairline bg-white text-xs font-semibold text-obsidian focus:outline-none focus:border-obsidian">
+                    </div>
+                    <div class="sm:col-span-4 flex items-center gap-2.5 pb-2">
+                        <input type="checkbox" id="cfg-kasi-enabled" class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" checked>
+                        <label for="cfg-kasi-enabled" class="text-xs font-medium text-obsidian cursor-pointer">Aktifkan Maskot Pengingat Kasi</label>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <button type="button" onclick="saveProfileSettings()" class="w-full py-2 px-3 rounded-lg bg-obsidian hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
+                            Simpan
+                        </button>
+                    </div>
+                </div>
+
                 <div class="p-4 rounded-lg bg-canvas border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="flex items-center gap-3.5">
                         <div class="relative w-12 h-12 rounded-xl overflow-hidden border border-hairline bg-obsidian flex items-center justify-center shrink-0">
-                            <img id="settings-logo-preview" src="logo.jpg" alt="Preview Logo" class="w-full h-full logo-portrait" onerror="handleLogoFallback(this)">
-                            <span class="logo-fallback hidden text-white font-display font-bold text-sm">NW</span>
+                            <img id="settings-logo-preview" alt="Preview Logo" class="hidden w-full h-full logo-portrait" onerror="handleLogoFallback(this)">
+                            <span class="logo-fallback text-white font-display font-bold text-sm">NW</span>
                         </div>
                         <div>
-                            <div class="text-xs font-bold text-obsidian">Foto Logo NawaKas</div>
-                            <div id="logo-status-text" class="text-[11px] text-slate-500">Menggunakan logo default (logo.jpg / monogram NW).</div>
+                            <div class="text-xs font-bold text-obsidian">Logo Aplikasi (Opsional)</div>
+                            <div id="logo-status-text" class="text-[11px] text-slate-500">Menggunakan monogram default (NW). Anda dapat menyetel foto logo kapan saja.</div>
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
@@ -672,6 +770,12 @@
                             Reset Default
                         </button>
                     </div>
+                </div>
+
+                <div class="p-3.5 rounded-lg bg-emerald-50/50 border border-emerald-200/70 text-[11px] text-slate-600 leading-relaxed">
+                    <strong class="text-emeraldMuted font-semibold">Aset PNG Maskot Kasi (GitHub Pages):</strong>
+                    Pastikan ke-10 file berikut diunggah sejajar dengan <code class="px-1 py-0.5 rounded bg-white border border-hairline">index.html</code>:
+                    <span class="font-mono text-[10px] text-obsidian">kasi_idle.png, kasi_anggaran_aman.png, kasi_anggaran_habis.png, kasi_anggaran_terlampaui.png, kasi_tabungan_bertambah.png, kasi_tabungan_target_tercapai.png, kasi_senang.png, kasi_panik.png, kasi_marah.png, kasi_sedih.png</span>
                 </div>
             </section>
 
@@ -833,15 +937,15 @@
     <!-- ===================================================================== -->
     <!-- MODAL 1: KONFIGURASI AWAL (FIRST-RUN SETUP)                           -->
     <!-- ===================================================================== -->
-    <div id="setup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/70 backdrop-blur-xs p-4">
+    <div id="setup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/70 backdrop-blur-sm p-4">
         <div class="bg-white rounded-2xl max-w-lg w-full border border-hairline shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
             <div class="px-6 py-5 border-b border-hairline flex items-center gap-3.5 bg-canvas">
                 <div class="relative w-11 h-11 rounded-xl overflow-hidden border border-hairline bg-obsidian flex items-center justify-center shrink-0">
-                    <img id="setup-logo-img" src="logo.jpg" alt="Logo NawaKas" class="w-full h-full logo-portrait" onerror="handleLogoFallback(this)">
-                    <span class="logo-fallback hidden text-white font-display font-bold text-xs">NW</span>
+                    <img id="setup-logo-img" alt="Logo NawaKas" class="hidden w-full h-full logo-portrait" onerror="handleLogoFallback(this)">
+                    <span class="logo-fallback text-white font-display font-bold text-xs">NW</span>
                 </div>
                 <div>
-                    <h3 class="font-display text-base font-bold text-obsidian">Selamat Datang di NawaKas</h3>
+                    <h3 id="setup-welcome-title" class="font-display text-base font-bold text-obsidian">Selamat Datang di NawaKas</h3>
                     <p class="text-xs text-slate-500">Atur parameter awal sistem rem anggaran pribadi Anda.</p>
                 </div>
             </div>
@@ -912,7 +1016,7 @@
     <!-- ===================================================================== -->
     <!-- MODAL 2: GERBANG PENDINGINAN 48 JAM (OPPORTUNITY COST)                -->
     <!-- ===================================================================== -->
-    <div id="cooling-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/70 backdrop-blur-xs p-4">
+    <div id="cooling-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/70 backdrop-blur-sm p-4">
         <div class="bg-white rounded-2xl max-w-md w-full border border-hairline shadow-2xl overflow-hidden">
             <div class="bg-amberMuted text-white px-5 py-4">
                 <h3 class="font-display text-base font-bold">Audit Opportunity Cost</h3>
@@ -943,7 +1047,7 @@
     <!-- ===================================================================== -->
     <!-- MODAL 3: TUTUP SIKLUS & SAPU SURPLUS                                  -->
     <!-- ===================================================================== -->
-    <div id="sweep-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/70 backdrop-blur-xs p-4">
+    <div id="sweep-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/70 backdrop-blur-sm p-4">
         <div class="bg-white rounded-2xl max-w-lg w-full border border-hairline shadow-2xl overflow-hidden">
             <div class="bg-obsidian text-white px-5 py-4 flex items-center justify-between">
                 <div>
@@ -979,7 +1083,7 @@
     <!-- ===================================================================== -->
     <!-- MODAL 4: OVERRIDE DARURAT LOCKDOWN                                    -->
     <!-- ===================================================================== -->
-    <div id="override-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/70 backdrop-blur-xs p-4">
+    <div id="override-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/70 backdrop-blur-sm p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full border border-hairline shadow-2xl p-5 space-y-4">
             <h3 class="font-display text-base font-bold text-crimsonMuted">Override Darurat Lockdown</h3>
             <p class="text-xs text-slate-600 leading-relaxed">Pos Keinginan sedang dikunci otomatis karena Burn Rate di zona Siaga Merah. Membuka kunci akan mengizinkan <strong>1 transaksi Keinginan</strong> berikutnya.</p>
@@ -993,7 +1097,7 @@
     <!-- ===================================================================== -->
     <!-- MODAL 5: CLOUD SYNC SUPABASE (HP & LAPTOP)                            -->
     <!-- ===================================================================== -->
-    <div id="cloud-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/70 backdrop-blur-xs p-4">
+    <div id="cloud-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/70 backdrop-blur-sm p-4">
         <div class="bg-white rounded-2xl max-w-md w-full border border-hairline shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
             <div class="px-5 py-4 border-b border-hairline bg-canvas flex items-center justify-between">
                 <div>
@@ -1059,7 +1163,7 @@
     <!-- ===================================================================== -->
     <!-- MODAL 6: SETOR CEPAT KE TUJUAN TABUNGAN                               -->
     <!-- ===================================================================== -->
-    <div id="quick-deposit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/70 backdrop-blur-xs p-4">
+    <div id="quick-deposit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/70 backdrop-blur-sm p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full border border-hairline shadow-2xl p-5 space-y-4">
             <div>
                 <h3 class="font-display text-base font-bold text-obsidian">Setor Cepat Tabungan</h3>
@@ -1088,7 +1192,7 @@
     <!-- ===================================================================== -->
     <!-- MODAL 7: KONFIRMASI UNIVERSAL                                         -->
     <!-- ===================================================================== -->
-    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/70 backdrop-blur-xs p-4">
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/70 backdrop-blur-sm p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full border border-hairline shadow-2xl p-5 space-y-4">
             <h3 id="confirm-title" class="font-display text-base font-bold text-obsidian">Konfirmasi</h3>
             <p id="confirm-message" class="text-xs text-slate-600 leading-relaxed"></p>
@@ -1100,12 +1204,83 @@
     </div>
 
     <!-- ===================================================================== -->
+    <!-- MODAL 8: POP-UP NAMA PANGGILAN & PERKENALAN KASI                      -->
+    <!-- ===================================================================== -->
+    <div id="nickname-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-obsidian/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full border border-hairline shadow-2xl overflow-hidden kasi-pop">
+            <div class="pt-6 pb-4 px-6 bg-gradient-to-b from-emerald-50/80 to-white text-center space-y-2.5">
+                <div class="w-24 h-24 mx-auto flex items-center justify-center kasi-float">
+                    <img id="nickname-kasi-img" src="kasi_senang.png" alt="Kasi" class="w-full h-full object-contain drop-shadow-sm" onerror="handleKasiImgError(this, 'senang')">
+                    <div class="kasi-svg-fallback hidden w-full h-full"></div>
+                </div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emeraldMuted text-[11px] font-bold">
+                    <span>Halo! Aku Kasi</span>
+                </div>
+                <h3 class="font-display text-lg font-bold text-obsidian leading-snug">Halo, nama panggilanmu apanih?</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Aku bakal nemenin dan ingetin batas anggaran serta progres tabunganmu setiap hari!
+                </p>
+            </div>
+
+            <form id="nickname-form" class="px-6 pb-6 pt-1 space-y-3.5">
+                <div>
+                    <input type="text" id="nickname-input" maxlength="24" required autocomplete="off"
+                        placeholder="Ketik nama panggilanmu... (misal: Najwan)"
+                        class="w-full px-4 py-3 rounded-xl border border-hairline bg-canvas focus:bg-white text-sm font-semibold text-obsidian text-center focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600 transition">
+                </div>
+                <button type="submit" class="w-full py-3 px-4 rounded-xl bg-obsidian hover:bg-slate-800 text-white text-xs font-bold tracking-wide transition cursor-pointer shadow-subtle">
+                    Mulai Bareng Kasi
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- WIDGET MASKOT KASI & SPEECH BUBBLE DINAMIS (FLOATING COMPACT)         -->
+    <!-- ===================================================================== -->
+    <div id="kasi-widget" class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2 pointer-events-none max-w-[calc(100vw-2rem)]">
+        <!-- Speech Bubble Chat -->
+        <div id="kasi-bubble" class="pointer-events-auto relative bg-white border border-hairline rounded-2xl shadow-lg px-4 py-3 max-w-[270px] sm:max-w-[300px] kasi-bubble-anim">
+            <div class="flex items-center justify-between gap-2 mb-1">
+                <div class="flex items-center gap-1.5">
+                    <span class="text-[11px] font-bold text-obsidian">Kasi</span>
+                    <span id="kasi-mood-pill" class="px-1.5 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider bg-emerald-50 text-emeraldMuted">Aman</span>
+                </div>
+                <button type="button" onclick="dismissKasiBubble()" class="text-slate-400 hover:text-obsidian text-sm leading-none px-1 cursor-pointer" title="Tutup pesan">&times;</button>
+            </div>
+            <p id="kasi-bubble-text" class="text-xs text-slate-700 leading-relaxed font-medium">
+                Halo! Kasi siap bantu jaga arus kasmu hari ini.
+            </p>
+            <!-- Ekor Speech Bubble -->
+            <div class="absolute -bottom-1.5 right-8 w-3 h-3 bg-white border-r border-b border-hairline rotate-45"></div>
+        </div>
+
+        <!-- Karakter Kasi + Tombol Minimize -->
+        <div class="pointer-events-auto relative flex items-end gap-1.5">
+            <button type="button" id="kasi-min-btn" onclick="toggleKasiMinimize()"
+                class="mb-1 w-6 h-6 rounded-full bg-white/95 hover:bg-canvas border border-hairline shadow-xs flex items-center justify-center text-slate-500 hover:text-obsidian text-xs font-bold transition cursor-pointer"
+                title="Perkecil / Tampilkan Kasi">
+                &minus;
+            </button>
+
+            <button type="button" id="kasi-avatar-btn" onclick="onKasiClick()"
+                class="group relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center rounded-2xl transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer focus:outline-none"
+                title="Klik Kasi untuk cek pengingat">
+                <img id="kasi-avatar-img" src="kasi_idle.png" alt="Maskot Kasi"
+                    class="w-full h-full object-contain drop-shadow-[0_6px_12px_rgba(17,19,24,0.16)] kasi-float select-none"
+                    onerror="handleKasiImgError(this, currentKasiMood)">
+                <div id="kasi-avatar-svg" class="kasi-svg-fallback hidden w-full h-full kasi-float"></div>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
     <!-- LOGIKA UTAMA JAVASCRIPT (SINGLE-FILE PRODUCTION ENGINE)               -->
     <!-- ===================================================================== -->
     <script>
         const STORAGE_KEY = 'nawakas_state_v1';
         const CLOUD_CFG_KEY = 'nawakas_cloud_cfg_v1';
-        const DEFAULT_LOGO_PATH = 'logo.jpg';
+        const DEFAULT_FAVICON_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111318'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='26'%3ENW%3C/text%3E%3C/svg%3E";
 
         const MONTHS_ID_UPPER = [
             'JANUARI', 'FEBRUARI', 'MARET', 'APRIL', 'MEI', 'JUNI',
@@ -1121,6 +1296,25 @@
         let confirmCallback = null;
         let countdownInterval = null;
 
+        // State Maskot Kasi & Intro
+        const KASI_ASSETS = {
+            idle: { file: 'kasi_idle.png', label: 'Santai', pill: 'bg-slate-100 text-slate-600' },
+            anggaran_aman: { file: 'kasi_anggaran_aman.png', label: 'Aman', pill: 'bg-emerald-50 text-emeraldMuted' },
+            anggaran_habis: { file: 'kasi_anggaran_habis.png', label: 'Habis', pill: 'bg-amber-50 text-amberMuted' },
+            anggaran_terlampaui: { file: 'kasi_anggaran_terlampaui.png', label: 'Melebihi', pill: 'bg-rose-50 text-crimsonMuted' },
+            tabungan_bertambah: { file: 'kasi_tabungan_bertambah.png', label: 'Nabung +', pill: 'bg-emerald-100 text-emerald-800' },
+            tabungan_target_tercapai: { file: 'kasi_tabungan_target_tercapai.png', label: 'Goal 100%!', pill: 'bg-amber-100 text-amber-800' },
+            senang: { file: 'kasi_senang.png', label: 'Semangat', pill: 'bg-emerald-50 text-emeraldMuted' },
+            panik: { file: 'kasi_panik.png', label: 'Waspada', pill: 'bg-amber-100 text-amberMuted' },
+            marah: { file: 'kasi_marah.png', label: 'Siaga!', pill: 'bg-rose-100 text-crimsonMuted' },
+            sedih: { file: 'kasi_sedih.png', label: 'Sedih', pill: 'bg-slate-100 text-slate-700' }
+        };
+        let currentKasiMood = 'idle';
+        let kasiReactionLockUntil = 0;
+        let kasiMinimized = false;
+        let kasiBubbleDismissed = false;
+        let introDone = false;
+
         // State Cloud Sync Supabase
         let supabaseClient = null;
         let cloudUser = null;
@@ -1135,6 +1329,10 @@
             return {
                 initialized: false,
                 updatedAt: new Date().toISOString(),
+                profile: {
+                    nickname: '',
+                    kasiEnabled: true
+                },
                 brand: {
                     customLogo: ''
                 },
@@ -1167,6 +1365,7 @@
         function normalizeState(rawObj) {
             const def = createDefaultState();
             const merged = Object.assign({}, def, rawObj || {});
+            merged.profile = Object.assign({}, def.profile, rawObj && rawObj.profile ? rawObj.profile : {});
             merged.brand = Object.assign({}, def.brand, rawObj && rawObj.brand ? rawObj.brand : {});
             merged.config = Object.assign({}, def.config, rawObj && rawObj.config ? rawObj.config : {});
             merged.config.allocationRatio = Object.assign(
@@ -1315,30 +1514,40 @@
         }
 
         function applyBrandLogo() {
-            const src = (appState && appState.brand && appState.brand.customLogo)
+            const customLogo = (appState && appState.brand && appState.brand.customLogo)
                 ? appState.brand.customLogo
-                : DEFAULT_LOGO_PATH;
+                : '';
 
-            const ids = ['header-logo-img', 'setup-logo-img', 'settings-logo-preview'];
+            const ids = ['header-logo-img', 'setup-logo-img', 'settings-logo-preview', 'intro-logo-img'];
             ids.forEach(id => {
                 const img = document.getElementById(id);
                 if (!img) return;
-                img.classList.remove('hidden');
                 const fb = img.parentElement ? img.parentElement.querySelector('.logo-fallback') : null;
-                if (fb) fb.classList.add('hidden');
-                img.src = src;
+
+                if (customLogo) {
+                    img.classList.remove('hidden');
+                    if (fb) fb.classList.add('hidden');
+                    if (img.getAttribute('src') !== customLogo) {
+                        img.src = customLogo;
+                    }
+                } else {
+                    img.classList.add('hidden');
+                    img.removeAttribute('src');
+                    if (fb) fb.classList.remove('hidden');
+                }
             });
 
+            const favSrc = customLogo || DEFAULT_FAVICON_SVG;
             const fav = document.getElementById('app-favicon');
             const apple = document.getElementById('app-apple-icon');
-            if (fav) fav.href = src;
-            if (apple) apple.href = src;
+            if (fav) fav.href = favSrc;
+            if (apple) apple.href = favSrc;
 
             const statusText = document.getElementById('logo-status-text');
             if (statusText) {
-                statusText.textContent = (appState.brand && appState.brand.customLogo)
+                statusText.textContent = customLogo
                     ? 'Menggunakan foto pribadi yang Anda unggah (tersimpan aman di perangkat/Cloud).'
-                    : 'Menggunakan file logo.jpg (fallback monogram NW bila file tidak ditemukan).';
+                    : 'Menggunakan monogram default (NW). Anda dapat menyetel foto logo kapan saja.';
             }
         }
 
@@ -1383,7 +1592,7 @@
             appState.brand.customLogo = '';
             saveState();
             applyBrandLogo();
-            showToast('Logo dikembalikan ke default (logo.jpg / NW).', 'info');
+            showToast('Logo dikembalikan ke monogram default (NW).', 'info');
         }
 
         // ==========================================
@@ -1586,7 +1795,17 @@
             const cfg = appState.config;
 
             document.getElementById('header-cycle-pill').textContent = `Hari ${m.cycle.elapsedDays}/${m.cycle.totalDays}`;
-            document.getElementById('threshold-hint').textContent = formatRupiah(cfg.impulsiveThreshold);
+            const thresholdHintEl = document.getElementById('threshold-hint');
+            if (thresholdHintEl) thresholdHintEl.textContent = formatRupiah(cfg.impulsiveThreshold);
+            const nick = getUserNickname(false);
+            const subtitleEl = document.getElementById('header-subtitle');
+            if (subtitleEl) {
+                subtitleEl.textContent = nick ? `Cashflow & Discipline · Halo, ${nick}` : 'Cashflow & Discipline';
+            }
+            const setupTitleEl = document.getElementById('setup-welcome-title');
+            if (setupTitleEl) {
+                setupTitleEl.textContent = nick ? `Halo ${nick}, Yuk Atur NawaKas` : 'Selamat Datang di NawaKas';
+            }
 
             // Banner pengingat rekap mingguan/bulanan
             const reminderBanner = document.getElementById('recap-reminder-banner');
@@ -1735,6 +1954,7 @@
             renderCoolingOffQueue(m.burnStatus);
             renderTransactionsTable();
             updateIncomeAllocationUI();
+            updateAmbientKasi(m);
 
             if (activeMainTab === 'recap') {
                 populateRecapScopes();
@@ -1867,6 +2087,10 @@
             const m = calculateBudgetEngine();
             if (category === 'WANTS' && m.burnStatus === 'SIAGA' && !emergencyOverrideOnce) {
                 showToast('Pos Keinginan terkunci otomatis (Siaga Merah).', 'error');
+                triggerKasiReaction(
+                    'marah',
+                    `Hmph! ${getUserNickname()}, Burn Rate lagi Siaga Merah! Pos Keinginan Kasi kunci dulu ya biar nggak jebol!`
+                );
                 return;
             }
 
@@ -1888,8 +2112,17 @@
                 const modal = document.getElementById('cooling-modal');
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
+                triggerKasiReaction(
+                    'panik',
+                    `Eits ${getUserNickname()}! ${note} (${formatRupiah(amount)}) lumayan gede lho—pikir-pikir dulu 48 jam ya!`
+                );
                 return;
             }
+
+            const prevGoalObj = category === 'GOALS'
+                ? m.goalsComputed.find(g => g.id === goalId)
+                : null;
+            const prevGoalPct = prevGoalObj ? prevGoalObj.pct : 0;
 
             appState.transactions.push({
                 id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
@@ -1905,6 +2138,50 @@
             }
 
             saveState();
+            const afterM = calculateBudgetEngine();
+            const nick = getUserNickname();
+
+            // Tentukan reaksi ekspresi Kasi setelah transaksi tercatat
+            if (category === 'GOALS') {
+                const updatedGoal = afterM.goalsComputed.find(g => g.id === goalId) || afterM.primaryGoal;
+                if (updatedGoal && updatedGoal.pct >= 100 && prevGoalPct < 100) {
+                    triggerKasiReaction(
+                        'tabungan_target_tercapai',
+                        `YEAY! Selamat ${nick}! Target "${updatedGoal.name}" resmi 100% TERCAPAI! Kasi bangga banget!`
+                    );
+                } else {
+                    triggerKasiReaction(
+                        'tabungan_bertambah',
+                        `Semangat ${nick} untuk menabung mencapai goalsnya! "${updatedGoal ? updatedGoal.name : 'Tabungan'}" bertambah +${formatRupiah(amount)}!`
+                    );
+                }
+            } else if (afterM.burnStatus === 'SIAGA') {
+                triggerKasiReaction(
+                    'marah',
+                    `Aduh ${nick}, Burn Rate tembus Siaga Merah! Rem dulu ya, pos Keinginan Kasi kunci otomatis.`
+                );
+            } else if (afterM.dailyDeficitToday > 0) {
+                triggerKasiReaction(
+                    'anggaran_terlampaui',
+                    `Waduh ${nick}! Batas harian terlampaui ${formatRupiah(afterM.dailyDeficitToday)}. Besok jatahmu turun jadi ${formatRupiah(afterM.safeTomorrow)}/hr ya!`
+                );
+            } else if (afterM.safeToday === 0 && afterM.totalVariableBudget > 0) {
+                triggerKasiReaction(
+                    'anggaran_habis',
+                    `Dompet jatah hari ini pas habis nih, ${nick}. Tahan belanja sampai besok ya!`
+                );
+            } else if (afterM.burnStatus === 'WASPADA') {
+                triggerKasiReaction(
+                    'panik',
+                    `Hati-hati ${nick}, laju belanjamu lebih cepat +${afterM.burnDelta.toFixed(1)}% dari jadwal hari siklus!`
+                );
+            } else {
+                triggerKasiReaction(
+                    'anggaran_aman',
+                    `Tercatat! Sisa batas aman hari ini masih ${formatRupiah(afterM.safeToday)}, ${nick}. Tetap terkendali ya!`
+                );
+            }
+
             renderAll();
             document.getElementById('tx-amount').value = '';
             document.getElementById('tx-note').value = '';
@@ -1927,6 +2204,10 @@
                 showToast('Isi deskripsi/sumber pemasukan terlebih dahulu.', 'warning');
                 return;
             }
+
+            const beforeM = calculateBudgetEngine();
+            const prevGoalObj = beforeM.goalsComputed.find(g => g.id === goalId);
+            const prevGoalPct = prevGoalObj ? prevGoalObj.pct : 0;
 
             let spendableAmount = 0;
             let goalAmount = 0;
@@ -1952,6 +2233,29 @@
             });
 
             saveState();
+            const afterM = calculateBudgetEngine();
+            const nick = getUserNickname();
+
+            if (goalAmount > 0) {
+                const updatedGoal = afterM.goalsComputed.find(g => g.id === goalId) || afterM.primaryGoal;
+                if (updatedGoal && updatedGoal.pct >= 100 && prevGoalPct < 100) {
+                    triggerKasiReaction(
+                        'tabungan_target_tercapai',
+                        `WOHOO! Pemasukan masuk & target "${updatedGoal.name}" 100% TERCAPAI! Keren banget ${nick}!`
+                    );
+                } else {
+                    triggerKasiReaction(
+                        'tabungan_bertambah',
+                        `Semangat ${nick} untuk menabung mencapai goalsnya! +${formatRupiah(goalAmount)} langsung diamankan ke tabungan!`
+                    );
+                }
+            } else {
+                triggerKasiReaction(
+                    'senang',
+                    `Asyik, pemasukan +${formatRupiah(amount)} masuk! Semangat ${nick} untuk menabung mencapai goalsnya!`
+                );
+            }
+
             renderAll();
             document.getElementById('inc-amount').value = '';
             document.getElementById('inc-note').value = '';
@@ -1961,6 +2265,7 @@
 
         function deleteTransaction(id) {
             appState.transactions = appState.transactions.filter(t => t.id !== id);
+            kasiReactionLockUntil = 0;
             saveState();
             renderAll();
             showToast('Transaksi dihapus & saldo dihitung ulang.', 'info');
@@ -1978,12 +2283,17 @@
 
         function cancelPendingImpulsive() {
             if (pendingImpulsiveTx) {
-                appState.savedFromImpulsive += pendingImpulsiveTx.amount;
+                const savedAmt = pendingImpulsiveTx.amount;
+                appState.savedFromImpulsive += savedAmt;
                 saveState();
+                triggerKasiReaction(
+                    'senang',
+                    `Keren banget ${getUserNickname()}! ${formatRupiah(savedAmt)} berhasil diselamatkan dari belanja impulsif!`
+                );
                 renderAll();
                 document.getElementById('tx-amount').value = '';
                 document.getElementById('tx-note').value = '';
-                showToast(`Disiplin terjaga! ${formatRupiah(pendingImpulsiveTx.amount)} diselamatkan dari impulsif.`, 'success');
+                showToast(`Disiplin terjaga! ${formatRupiah(savedAmt)} diselamatkan dari impulsif.`, 'success');
             }
             closeCoolingModal();
         }
@@ -1991,6 +2301,7 @@
         function confirmHoldImpulsive() {
             if (!pendingImpulsiveTx) return;
             const now = Date.now();
+            const heldItem = pendingImpulsiveTx.itemName || pendingImpulsiveTx.note;
             appState.coolingOffQueue.push({
                 id: 'hold_' + now,
                 itemName: pendingImpulsiveTx.note,
@@ -1999,6 +2310,10 @@
                 unlockAt: new Date(now + 48 * 3600 * 1000).toISOString()
             });
             saveState();
+            triggerKasiReaction(
+                'panik',
+                `Sip ${getUserNickname()}, "${heldItem}" Kasi tahan 48 jam dulu ya. Kita lihat 2 hari lagi masih butuh nggak!`
+            );
             renderAll();
             document.getElementById('tx-amount').value = '';
             document.getElementById('tx-note').value = '';
@@ -2062,6 +2377,10 @@
             appState.savedFromImpulsive += item.amount;
             appState.coolingOffQueue = appState.coolingOffQueue.filter(i => i.id !== id);
             saveState();
+            triggerKasiReaction(
+                'senang',
+                `Mantap ${getUserNickname()}! Batal beli "${item.itemName}", hemat ${formatRupiah(item.amount)} nih!`
+            );
             renderAll();
             showToast(`${formatRupiah(item.amount)} berhasil diselamatkan!`, 'success');
         }
@@ -2082,6 +2401,7 @@
             });
             appState.coolingOffQueue = appState.coolingOffQueue.filter(i => i.id !== id);
             if (emergencyOverrideOnce) emergencyOverrideOnce = false;
+            kasiReactionLockUntil = 0;
             saveState();
             renderAll();
             showToast(`Pembelian ${item.itemName} disetujui & dicatat.`, 'info');
@@ -2102,6 +2422,10 @@
         function confirmEmergencyOverride() {
             emergencyOverrideOnce = true;
             closeOverrideModal();
+            triggerKasiReaction(
+                'marah',
+                `Oke Kasi buka 1× aja ya ${getUserNickname()}... tapi beneran darurat lho, jangan keterusan!`
+            );
             renderAll();
             showToast('Override Darurat aktif untuk 1 transaksi Keinginan.', 'warning');
         }
@@ -2512,7 +2836,7 @@
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="text-xs font-bold text-emeraldMuted tabular-nums">${g.pct.toFixed(1)}%</span>
-                                <button type="button" onclick="openQuickDepositModal('${g.id}', '${escapeHtml(g.name)}')" class="px-2.5 py-1 rounded-md bg-white hover:border-obsidian border border-hairline text-[11px] font-semibold text-obsidian transition cursor-pointer">
+                                <button type="button" onclick="openQuickDepositModal('${g.id}')" class="px-2.5 py-1 rounded-md bg-white hover:border-obsidian border border-hairline text-[11px] font-semibold text-obsidian transition cursor-pointer">
                                     + Setor
                                 </button>
                             </div>
@@ -2973,13 +3297,26 @@
 
             saveState();
             closeSweepModal();
+            if (m.totalRemVariable > 0) {
+                triggerKasiReaction(
+                    'tabungan_bertambah',
+                    `Hebat ${getUserNickname()}! Siklus ditutup & surplus ${formatRupiah(m.totalRemVariable)} langsung disapu ke tabungan!`
+                );
+            } else {
+                triggerKasiReaction(
+                    'sedih',
+                    `Siklus ini belum ada surplus nih ${getUserNickname()}... Yuk siklus baru kita lebih disiplin bareng Kasi!`
+                );
+            }
             renderAll();
             showToast(`Siklus diarsipkan & surplus ${formatRupiah(m.totalRemVariable)} disapu ke tabungan!`, 'success');
         }
 
-        function openQuickDepositModal(goalId, goalName) {
+        function openQuickDepositModal(goalId, goalName = '') {
+            const goalObj = appState.goals.find(g => g.id === goalId);
+            const resolvedName = goalName || (goalObj ? goalObj.name : 'Tabungan');
             document.getElementById('qd-goal-id').value = goalId;
-            document.getElementById('qd-goal-name').textContent = `Tujuan: ${goalName}`;
+            document.getElementById('qd-goal-name').textContent = `Tujuan: ${resolvedName}`;
             document.getElementById('qd-amount').value = '';
             document.getElementById('qd-note').value = '';
             const m = document.getElementById('quick-deposit-modal');
@@ -3002,6 +3339,10 @@
                 showToast('Masukkan nominal setoran yang valid.', 'warning');
                 return;
             }
+            const beforeM = calculateBudgetEngine();
+            const prevGoal = beforeM.goalsComputed.find(g => g.id === goalId);
+            const prevPct = prevGoal ? prevGoal.pct : 0;
+
             appState.transactions.push({
                 id: 'tx_' + Date.now(),
                 date: toLocalISO(new Date()),
@@ -3012,6 +3353,20 @@
             });
             saveState();
             closeQuickDepositModal();
+            const afterM = calculateBudgetEngine();
+            const updatedGoal = afterM.goalsComputed.find(g => g.id === goalId) || afterM.primaryGoal;
+            const nick = getUserNickname();
+            if (updatedGoal && updatedGoal.pct >= 100 && prevPct < 100) {
+                triggerKasiReaction(
+                    'tabungan_target_tercapai',
+                    `YEAY! Target "${updatedGoal.name}" resmi 100% TERCAPAI! Selamat ya ${nick}!`
+                );
+            } else {
+                triggerKasiReaction(
+                    'tabungan_bertambah',
+                    `Semangat ${nick} untuk menabung mencapai goalsnya! Setoran +${formatRupiah(amount)} sukses masuk!`
+                );
+            }
             renderAll();
             showToast(`Setoran ${formatRupiah(amount)} berhasil dicatat.`, 'success');
         }
@@ -3035,6 +3390,11 @@
 
         function renderSettingsTab() {
             const cfg = appState.config;
+            const nickInput = document.getElementById('cfg-nickname');
+            const kasiToggle = document.getElementById('cfg-kasi-enabled');
+            if (nickInput) nickInput.value = (appState.profile && appState.profile.nickname) || '';
+            if (kasiToggle) kasiToggle.checked = appState.profile ? appState.profile.kasiEnabled !== false : true;
+
             document.getElementById('cfg-income').value = formatNumberDots(cfg.monthlyIncome);
             document.getElementById('cfg-cycle-day').value = cfg.cycleStartDate;
             document.getElementById('cfg-threshold').value = formatNumberDots(cfg.impulsiveThreshold);
@@ -3175,6 +3535,11 @@
             appState.config.allowanceLabel = (document.getElementById('cfg-allowance-label').value || '').trim() || 'SALDO ANGGARAN HARIAN';
             appState.config.reportTitle = (document.getElementById('cfg-report-title').value || '').trim() || 'DETAIL PENGELUARAN HARIAN';
 
+            const nickEl = document.getElementById('cfg-nickname');
+            const kasiEl = document.getElementById('cfg-kasi-enabled');
+            if (nickEl) appState.profile.nickname = (nickEl.value || '').trim();
+            if (kasiEl) appState.profile.kasiEnabled = kasiEl.checked;
+
             const fixedExpenses = [];
             document.querySelectorAll('.fixed-exp-row').forEach(row => {
                 const name = (row.querySelector('.fe-name').value || '').trim();
@@ -3228,54 +3593,358 @@
             const m = document.getElementById('setup-modal');
             m.classList.add('hidden');
             m.classList.remove('flex');
+            triggerKasiReaction(
+                'senang',
+                `Sip ${getUserNickname()}! Pengaturan NawaKas sudah siap. Yuk mulai catat arus kas harianmu bareng Kasi!`
+            );
             renderAll();
             showToast('Konfigurasi awal NawaKas selesai!', 'success');
         }
 
         // ==========================================
-        // 13. EKSPOR / IMPOR CADANGAN JSON & RESET
+        // 12B. ENGINE INTRO, NAMA PANGGILAN & MASKOT KASI
         // ==========================================
-        function exportJSON() {
-            const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `NawaKas_Backup_${toLocalISO(new Date())}.json`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            URL.revokeObjectURL(url);
-            showToast('Cadangan .JSON berhasil diunduh.', 'success');
+        function getUserNickname(withFallback = true) {
+            const raw = (appState && appState.profile && appState.profile.nickname) ? appState.profile.nickname.trim() : '';
+            if (raw) return raw;
+            return withFallback ? 'Sobat' : '';
         }
 
-        function importJSON(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                try {
-                    const parsed = JSON.parse(e.target.result);
-                    if (!parsed || typeof parsed !== 'object' || !parsed.config) {
-                        throw new Error('Struktur JSON tidak valid.');
-                    }
-                    appState = normalizeState(parsed);
-                    appState.initialized = true;
-                    saveState();
-                    applyBrandLogo();
-                    renderAll();
-                    showToast('Cadangan .JSON berhasil dipulihkan!', 'success');
-                } catch (err) {
-                    showToast('File cadangan JSON tidak valid atau rusak.', 'error');
-                }
+        function saveProfileSettings() {
+            const nick = (document.getElementById('cfg-nickname').value || '').trim();
+            const enabled = document.getElementById('cfg-kasi-enabled').checked;
+            appState.profile.nickname = nick;
+            appState.profile.kasiEnabled = enabled;
+            saveState();
+            renderAll();
+            if (enabled) {
+                triggerKasiReaction('senang', `Halo ${getUserNickname()}! Kasi siap terus ingetin keuanganmu di sini!`);
+            }
+            showToast('Profil & pengaturan Maskot Kasi disimpan.', 'success');
+        }
+
+        // Fallback SVG lucu menyerupai Kasi bila file PNG belum diunggah di folder yang sama
+        function getKasiFallbackSvg(mood) {
+            const faceMap = {
+                idle: '<circle cx="38" cy="52" r="3.5" fill="#111318"/><circle cx="62" cy="52" r="3.5" fill="#111318"/><path d="M44 57 Q50 61 56 57" stroke="#111318" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+                anggaran_aman: '<path d="M33 52 Q38 46 43 52" stroke="#111318" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M57 52 Q62 46 67 52" stroke="#111318" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M44 57 Q50 62 56 57" stroke="#111318" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="82" cy="22" r="11" fill="#047857"/><path d="M77 22 L81 26 L88 18" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+                senang: '<path d="M33 50 Q38 44 43 50" stroke="#111318" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M57 50 Q62 44 67 50" stroke="#111318" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M43 56 Q50 67 57 56 Z" fill="#F87171" stroke="#111318" stroke-width="2.2"/>',
+                tabungan_bertambah: '<circle cx="38" cy="51" r="3.6" fill="#111318"/><path d="M57 49 L64 52 L57 55" stroke="#111318" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 58 Q50 62 56 58" stroke="#111318" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="81" cy="76" r="10" fill="#FBBF24" stroke="#111318" stroke-width="2.4"/>',
+                tabungan_target_tercapai: '<path d="M33 50 Q38 44 43 50" stroke="#111318" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M57 50 Q62 44 67 50" stroke="#111318" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M43 56 Q50 66 57 56 Z" fill="#F87171" stroke="#111318" stroke-width="2.2"/><polygon points="82,12 85,20 93,20 87,25 89,33 82,28 75,33 77,25 71,20 79,20" fill="#FBBF24"/>',
+                anggaran_habis: '<path d="M34 53 Q38 56 42 53" stroke="#111318" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M58 53 Q62 56 66 53" stroke="#111318" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M45 62 Q50 57 55 62" stroke="#111318" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+                anggaran_terlampaui: '<circle cx="38" cy="51" r="5" fill="#fff" stroke="#111318" stroke-width="2.5"/><circle cx="62" cy="51" r="5" fill="#fff" stroke="#111318" stroke-width="2.5"/><ellipse cx="50" cy="62" rx="5.5" ry="7" fill="#F87171" stroke="#111318" stroke-width="2.4"/><path d="M78 14 L75 28 M86 16 L82 29" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round"/>',
+                panik: '<circle cx="38" cy="51" r="5" fill="#fff" stroke="#111318" stroke-width="2.5"/><circle cx="62" cy="51" r="5" fill="#fff" stroke="#111318" stroke-width="2.5"/><ellipse cx="50" cy="62" rx="5" ry="6.5" fill="#F87171" stroke="#111318" stroke-width="2.4"/><path d="M22 48 Q19 56 23 58 Q27 56 24 48 Z" fill="#38BDF8"/>',
+                marah: '<line x1="32" y1="46" x2="43" y2="50" stroke="#111318" stroke-width="2.8" stroke-linecap="round"/><line x1="68" y1="46" x2="57" y2="50" stroke="#111318" stroke-width="2.8" stroke-linecap="round"/><circle cx="39" cy="53" r="3" fill="#111318"/><circle cx="61" cy="53" r="3" fill="#111318"/><path d="M45 62 Q50 57 55 62" stroke="#111318" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M20 20 L26 26 M26 20 L20 26" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>',
+                sedih: '<path d="M34 52 Q38 56 42 52" stroke="#111318" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M58 52 Q62 56 66 52" stroke="#111318" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="35" y="55" width="5" height="14" rx="2.5" fill="#38BDF8"/><rect x="60" y="55" width="5" height="14" rx="2.5" fill="#38BDF8"/><path d="M46 61 Q50 58 54 61" stroke="#111318" stroke-width="2.3" fill="none" stroke-linecap="round"/>'
             };
-            reader.readAsText(file);
-            event.target.value = '';
+            const face = faceMap[mood] || faceMap.idle;
+            return `
+                <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-sm" aria-hidden="true">
+                    <path d="M24 44 L22 22 L42 32 Z" fill="#A89A8E" stroke="#111318" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M76 44 L78 22 L58 32 Z" fill="#A89A8E" stroke="#111318" stroke-width="3.5" stroke-linejoin="round"/>
+                    <ellipse cx="50" cy="54" rx="31" ry="26" fill="#FFF7ED" stroke="#111318" stroke-width="3.5"/>
+                    <ellipse cx="30" cy="58" rx="4.5" ry="2.8" fill="#FECACA"/>
+                    <ellipse cx="70" cy="58" rx="4.5" ry="2.8" fill="#FECACA"/>
+                    ${face}
+                    <path d="M25 74 Q50 83 75 74 L73 86 Q50 93 27 86 Z" fill="#047857" stroke="#111318" stroke-width="3.2" stroke-linejoin="round"/>
+                    <rect x="44" y="79" width="3" height="6" rx="1" fill="#fff"/>
+                    <rect x="49" y="77" width="3" height="8" rx="1" fill="#fff"/>
+                    <rect x="54" y="75" width="3" height="10" rx="1" fill="#fff"/>
+                </svg>
+            `;
         }
 
-        function openConfirmModal(title, message, onConfirm, btnText = 'Lanjutkan') {
+        function handleKasiImgError(imgEl, mood) {
+            if (!imgEl) return;
+            imgEl.classList.add('hidden');
+            const fb = imgEl.parentElement ? imgEl.parentElement.querySelector('.kasi-svg-fallback') : null;
+            if (fb) {
+                fb.innerHTML = getKasiFallbackSvg(mood || 'idle');
+                fb.classList.remove('hidden');
+            }
+        }
+
+        function renderKasiDisplay(mood, message, isReactive = false) {
+            const widget = document.getElementById('kasi-widget');
+            if (!widget) return;
+
+            const enabled = appState && appState.profile ? appState.profile.kasiEnabled !== false : true;
+            if (!enabled) {
+                widget.classList.add('hidden');
+                return;
+            }
+            widget.classList.remove('hidden');
+
+            const asset = KASI_ASSETS[mood] || KASI_ASSETS.idle;
+            currentKasiMood = mood;
+
+            const imgEl = document.getElementById('kasi-avatar-img');
+            const svgEl = document.getElementById('kasi-avatar-svg');
+            const pillEl = document.getElementById('kasi-mood-pill');
+            const textEl = document.getElementById('kasi-bubble-text');
+            const bubbleEl = document.getElementById('kasi-bubble');
+
+            if (imgEl && svgEl) {
+                const sameAsset = imgEl.getAttribute('src') === asset.file;
+                imgEl.onerror = () => handleKasiImgError(imgEl, mood);
+
+                if (sameAsset && imgEl.complete && imgEl.naturalWidth === 0) {
+                    handleKasiImgError(imgEl, mood);
+                } else {
+                    imgEl.classList.remove('hidden');
+                    svgEl.classList.add('hidden');
+                    if (!sameAsset) {
+                        imgEl.src = asset.file;
+                    }
+                    if (isReactive) {
+                        imgEl.classList.remove('kasi-pop');
+                        void imgEl.offsetWidth;
+                        imgEl.classList.add('kasi-pop');
+                    }
+                }
+            }
+
+            if (pillEl) {
+                pillEl.textContent = asset.label;
+                pillEl.className = `px-1.5 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider ${asset.pill}`;
+            }
+            if (textEl && message) {
+                textEl.textContent = message;
+            }
+            if (bubbleEl) {
+                if (kasiMinimized || (kasiBubbleDismissed && !isReactive)) {
+                    bubbleEl.classList.add('hidden');
+                } else {
+                    bubbleEl.classList.remove('hidden');
+                    if (isReactive) {
+                        bubbleEl.classList.remove('kasi-bubble-anim');
+                        void bubbleEl.offsetWidth;
+                        bubbleEl.classList.add('kasi-bubble-anim');
+                    }
+                }
+            }
+        }
+
+        function triggerKasiReaction(mood, message, durationMs = 7500) {
+            kasiReactionLockUntil = Date.now() + durationMs;
+            kasiBubbleDismissed = false;
+            if (kasiMinimized) {
+                // Buka bubble singkat meski diminimalkan bila ada peringatan penting
+                if (mood === 'marah' || mood === 'panik' || mood === 'tabungan_target_tercapai') {
+                    toggleKasiMinimize(false);
+                }
+            }
+            renderKasiDisplay(mood, message, true);
+        }
+
+        function computeAmbientKasi(m) {
+            const nick = getUserNickname();
+            const achievedGoal = m.goalsComputed.find(g => g.targetAmount > 0 && g.pct >= 100);
+
+            if (!appState.initialized) {
+                return { mood: 'idle', text: `Halo ${nick}! Yuk lengkapi pengaturan awal biar Kasi bisa jaga anggaranmu.` };
+            }
+            if (m.burnStatus === 'SIAGA') {
+                return {
+                    mood: 'marah',
+                    text: `${nick}, Burn Rate lagi SIAGA MERAH! Pos Keinginan Kasi kunci dulu ya sampai aman.`
+                };
+            }
+            if (m.dailyDeficitToday > 0) {
+                return {
+                    mood: 'anggaran_terlampaui',
+                    text: `Waduh ${nick}, jatah hari ini terlampaui ${formatRupiah(m.dailyDeficitToday)}! Rem dulu ya biar besok nggak makin tipis.`
+                };
+            }
+            if (m.safeToday === 0 && m.totalVariableBudget > 0) {
+                return {
+                    mood: 'anggaran_habis',
+                    text: `Batas aman hari ini sudah habis nih, ${nick}. Istirahatkan dompetmu sampai besok ya!`
+                };
+            }
+            if (m.burnStatus === 'WASPADA') {
+                return {
+                    mood: 'panik',
+                    text: `Hati-hati ${nick}! Pengeluaranmu lebih cepat +${m.burnDelta.toFixed(1)}% dari jadwal siklus.`
+                };
+            }
+            if (m.remWants <= 0 && appState.config.monthlyIncome > 0) {
+                return {
+                    mood: 'sedih',
+                    text: `Huhu ${nick}, kuota Keinginan siklus ini sudah habis. Fokus ke kebutuhan wajib dulu ya!`
+                };
+            }
+            if (achievedGoal && appState.transactions.length > 0) {
+                return {
+                    mood: 'tabungan_target_tercapai',
+                    text: `Keren banget ${nick}! Target "${achievedGoal.name}" sudah 100% tercapai! Yuk kejar target berikutnya!`
+                };
+            }
+            if (m.totalVariableBudget > 0 && m.safeToday > 0) {
+                return {
+                    mood: 'anggaran_aman',
+                    text: `Aman terkendali, ${nick}! Batas aman hari ini masih ${formatRupiah(m.safeToday)}. Semangat nabung ya!`
+                };
+            }
+            return {
+                mood: 'idle',
+                text: `Halo ${nick}! Kasi standby mantau arus kasmu hari ini. Jangan lupa catat transaksi ya!`
+            };
+        }
+
+        function updateAmbientKasi(m) {
+            if (Date.now() < kasiReactionLockUntil) return;
+            const amb = computeAmbientKasi(m);
+            renderKasiDisplay(amb.mood, amb.text, false);
+        }
+
+        function onKasiClick() {
+            if (kasiMinimized) {
+                toggleKasiMinimize(false);
+            }
+            kasiBubbleDismissed = false;
+            const m = calculateBudgetEngine();
+            const nick = getUserNickname();
+            const amb = computeAmbientKasi(m);
+
+            if (!appState.initialized) {
+                triggerKasiReaction(amb.mood, amb.text, 6000);
+                return;
+            }
+
+            // Variasi sapaan interaktif ketika Kasi diklik langsung
+            const extraTips = [
+                amb,
+                {
+                    mood: 'tabungan_bertambah',
+                    text: `Progres "${m.primaryGoal.name}" sudah ${m.primaryGoal.pct.toFixed(1)}% (${formatRupiah(m.primaryGoal.currentAmount)}). Semangat ${nick} mencapai goalsnya!`
+                },
+                {
+                    mood: 'idle',
+                    text: `Sisa hari siklus tinggal ${m.cycle.remainingDaysIncludingToday} hari, ${nick}. Proyeksi jatah besok: ${formatRupiah(m.safeTomorrow)}/hr.`
+                }
+            ];
+            const pick = (m.burnStatus === 'SIAGA' || m.dailyDeficitToday > 0 || m.safeToday === 0)
+                ? amb
+                : extraTips[Math.floor(Math.random() * extraTips.length)];
+            triggerKasiReaction(pick.mood, pick.text, 6000);
+        }
+
+        function dismissKasiBubble() {
+            kasiBubbleDismissed = true;
+            const bubbleEl = document.getElementById('kasi-bubble');
+            if (bubbleEl) bubbleEl.classList.add('hidden');
+        }
+
+        function toggleKasiMinimize(forceState = null) {
+            kasiMinimized = typeof forceState === 'boolean' ? forceState : !kasiMinimized;
+            const avatarBtn = document.getElementById('kasi-avatar-btn');
+            const bubbleEl = document.getElementById('kasi-bubble');
+            const minBtn = document.getElementById('kasi-min-btn');
+
+            if (kasiMinimized) {
+                if (bubbleEl) bubbleEl.classList.add('hidden');
+                if (avatarBtn) {
+                    avatarBtn.classList.remove('w-20', 'h-20', 'sm:w-24', 'sm:h-24');
+                    avatarBtn.classList.add('w-12', 'h-12', 'bg-white', 'border', 'border-hairline', 'shadow-md', 'rounded-full', 'p-1');
+                }
+                if (minBtn) minBtn.innerHTML = '+';
+            } else {
+                if (avatarBtn) {
+                    avatarBtn.classList.add('w-20', 'h-20', 'sm:w-24', 'sm:h-24');
+                    avatarBtn.classList.remove('w-12', 'h-12', 'bg-white', 'border', 'border-hairline', 'shadow-md', 'rounded-full', 'p-1');
+                }
+                if (minBtn) minBtn.innerHTML = '&minus;';
+                if (bubbleEl && !kasiBubbleDismissed) bubbleEl.classList.remove('hidden');
+            }
+        }
+
+        function runAppIntroFlow() {
+            const overlay = document.getElementById('app-intro-overlay');
+            const greetEl = document.getElementById('intro-greeting-text');
+            const barEl = document.getElementById('intro-progress-bar');
+
+            if (greetEl) {
+                greetEl.textContent = 'Cashflow & Discipline';
+            }
+            if (barEl) {
+                requestAnimationFrame(() => { barEl.style.width = '100%'; });
+            }
+
+            setTimeout(() => finishIntroSplash(), 1350);
+        }
+
+        function finishIntroSplash() {
+            if (introDone) return;
+            introDone = true;
+            const overlay = document.getElementById('app-intro-overlay');
+            if (overlay) {
+                overlay.style.opacity = '0';
+                setTimeout(() => overlay.classList.add('hidden'), 420);
+            }
+
+            // Alur berurutan: Pop-up Nama Panggilan dulu -> lalu Setup Awal (jika belum diinisialisasi)
+            if (!getUserNickname(false)) {
+                openNicknameModal();
+            } else if (!appState.initialized) {
+                const sm = document.getElementById('setup-modal');
+                if (sm) {
+                    sm.classList.remove('hidden');
+                    sm.classList.add('flex');
+                }
+            }
+        }
+
+        function openNicknameModal() {
+            const m = document.getElementById('nickname-modal');
+            const input = document.getElementById('nickname-input');
+            if (!m) return;
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            if (input) {
+                input.value = getUserNickname(false);
+                setTimeout(() => input.focus(), 120);
+            }
+        }
+
+        function handleNicknameSubmit(e) {
+            e.preventDefault();
+            const nick = (document.getElementById('nickname-input').value || '').trim();
+            if (!nick) {
+                showToast('Isi nama panggilanmu dulu ya!', 'warning');
+                return;
+            }
+            appState.profile.nickname = nick;
+            saveState();
+
+            const m = document.getElementById('nickname-modal');
+            if (m) {
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+
+            triggerKasiReaction(
+                'senang',
+                `Salam kenal ${nick}! Semangat mengatur keuangan & mencapai goals tabunganmu bareng Kasi ya!`
+            );
+            renderAll();
+
+            if (!appState.initialized) {
+                const sm = document.getElementById('setup-modal');
+                if (sm) {
+                    sm.classList.remove('hidden');
+                    sm.classList.add('flex');
+                }
+            }
+        }
+
+        // ==========================================
+        // 13. KONFIRMASI, BACKUP JSON & RESET DATA
+        // ==========================================
+        function openConfirmModal(title, message, onConfirm, actionLabel = 'Lanjutkan') {
             document.getElementById('confirm-title').textContent = title;
             document.getElementById('confirm-message').textContent = message;
-            document.getElementById('confirm-action-btn').textContent = btnText;
+            document.getElementById('confirm-action-btn').textContent = actionLabel;
             confirmCallback = onConfirm;
             const m = document.getElementById('confirm-modal');
             m.classList.remove('hidden');
@@ -3289,24 +3958,63 @@
             confirmCallback = null;
         }
 
+        function exportJSON() {
+            try {
+                const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `NawaKas_Backup_${toLocalISO(new Date())}.json`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+                showToast('Cadangan data (.JSON) berhasil diunduh.', 'success');
+            } catch (err) {
+                showToast('Gagal mengekspor cadangan JSON.', 'error');
+            }
+        }
+
+        function importJSON(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!parsed || typeof parsed !== 'object' || !parsed.config) {
+                        throw new Error('Format JSON tidak valid.');
+                    }
+                    appState = normalizeState(parsed);
+                    saveState();
+                    applyBrandLogo();
+                    renderAll();
+                    showToast('Cadangan data (.JSON) berhasil dipulihkan!', 'success');
+                } catch (err) {
+                    showToast('File JSON tidak valid atau rusak.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
         function executeFullReset() {
             localStorage.removeItem(STORAGE_KEY);
             appState = createDefaultState();
             closeConfirmModal();
             applyBrandLogo();
             renderAll();
-            const setupModal = document.getElementById('setup-modal');
-            setupModal.classList.remove('hidden');
-            setupModal.classList.add('flex');
+            openNicknameModal();
             showToast('Seluruh data lokal telah direset.', 'info');
         }
 
         // ==========================================
-        // 14. CLOUD SYNC SUPABASE (OPSIONAL, REAL-TIME)
+        // 14. CLOUD SYNC SUPABASE (OFFLINE-FIRST)
         // ==========================================
         function getSavedCloudConfig() {
             try {
-                return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || 'null');
+                const raw = localStorage.getItem(CLOUD_CFG_KEY);
+                return raw ? JSON.parse(raw) : null;
             } catch (e) {
                 return null;
             }
@@ -3320,60 +4028,70 @@
 
         function parseQuickSetupHash() {
             try {
-                if (!window.location.hash || !window.location.hash.includes('sb_url=')) return;
-                const params = new URLSearchParams(window.location.hash.slice(1));
+                const hash = window.location.hash || '';
+                if (!hash.includes('sb_url=')) return;
+                const params = new URLSearchParams(hash.slice(1));
                 const url = params.get('sb_url');
                 const key = params.get('sb_key');
                 if (url && key) {
                     saveCloudConfig(url, key);
                     history.replaceState(null, '', window.location.pathname + window.location.search);
-                    showToast('Konfigurasi Cloud Sync terdeteksi! Silakan masuk dengan email & password Anda.', 'info');
-                    setTimeout(openCloudModal, 450);
+                    showToast('Konfigurasi Cloud Sync terisi otomatis. Silakan login dengan Email & Password Anda.', 'info');
+                    setTimeout(() => openCloudModal(), 1500);
                 }
             } catch (e) {}
         }
 
-        function updateCloudStatusUI(mode = null) {
+        function updateCloudStatusUI(modeOverride = null) {
             const dot = document.getElementById('header-cloud-dot');
-            const label = document.getElementById('header-cloud-label');
-            const stText = document.getElementById('settings-cloud-status');
+            const lbl = document.getElementById('header-cloud-label');
+            const setStatus = document.getElementById('settings-cloud-status');
             const connView = document.getElementById('cloud-connected-view');
             const authForm = document.getElementById('cloud-auth-form');
+            const emailEl = document.getElementById('cloud-user-email');
 
-            const status = mode || (!navigator.onLine ? 'offline' : (cloudUser ? 'synced' : 'local'));
+            let mode = modeOverride;
+            if (!mode) {
+                if (!navigator.onLine) mode = 'offline';
+                else if (cloudUser) mode = 'synced';
+                else mode = 'local';
+            }
 
-            if (status === 'syncing') {
-                dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
-                label.textContent = 'Sinkron...';
-            } else if (status === 'synced' && cloudUser) {
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
-                label.textContent = 'Tersinkron';
-                if (stText) stText.textContent = `Terhubung sebagai ${cloudUser.email} (otomatis sinkron HP & Laptop).`;
-                if (connView && authForm) {
-                    connView.classList.remove('hidden');
-                    authForm.classList.add('hidden');
-                    document.getElementById('cloud-user-email').textContent = cloudUser.email;
+            if (dot && lbl) {
+                if (mode === 'synced') {
+                    dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+                    lbl.textContent = 'Tersinkron';
+                } else if (mode === 'syncing') {
+                    dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+                    lbl.textContent = 'Sinkron...';
+                } else if (mode === 'offline') {
+                    dot.className = 'w-2 h-2 rounded-full bg-rose-400 shrink-0';
+                    lbl.textContent = 'Offline';
+                } else {
+                    dot.className = 'w-2 h-2 rounded-full bg-slate-300 shrink-0';
+                    lbl.textContent = 'Lokal';
                 }
-            } else if (status === 'offline') {
-                dot.className = 'w-2 h-2 rounded-full bg-rose-400 shrink-0';
-                label.textContent = 'Offline';
-                if (stText) stText.textContent = 'Perangkat sedang offline. Perubahan disimpan lokal & akan tersinkron saat online.';
+            }
+
+            if (cloudUser) {
+                if (connView) connView.classList.remove('hidden');
+                if (authForm) authForm.classList.add('hidden');
+                if (emailEl) emailEl.textContent = cloudUser.email || '-';
+                if (setStatus) setStatus.textContent = `Terhubung ke Cloud Sync (${cloudUser.email || 'Akun aktif'}).`;
             } else {
-                dot.className = 'w-2 h-2 rounded-full bg-slate-300 shrink-0';
-                label.textContent = 'Lokal';
-                if (stText) stText.textContent = 'Mode lokal (offline-first). Hubungkan Supabase untuk sinkron otomatis HP & Laptop.';
-                if (connView && authForm) {
-                    connView.classList.add('hidden');
-                    authForm.classList.remove('hidden');
-                }
+                if (connView) connView.classList.add('hidden');
+                if (authForm) authForm.classList.remove('hidden');
+                if (setStatus) setStatus.textContent = 'Saat ini berjalan dalam mode lokal (offline-first).';
             }
         }
 
         function openCloudModal() {
             const saved = getSavedCloudConfig();
             if (saved) {
-                document.getElementById('sb-url').value = saved.url || '';
-                document.getElementById('sb-key').value = saved.key || '';
+                const urlEl = document.getElementById('sb-url');
+                const keyEl = document.getElementById('sb-key');
+                if (urlEl && !urlEl.value) urlEl.value = saved.url || '';
+                if (keyEl && !keyEl.value) keyEl.value = saved.key || '';
             }
             updateCloudStatusUI();
             const m = document.getElementById('cloud-modal');
@@ -3510,6 +4228,14 @@
                         appState = normalizeState(data.payload);
                         saveState(true);
                         isApplyingRemote = false;
+                        if (getUserNickname(false)) {
+                            const nm = document.getElementById('nickname-modal');
+                            if (nm) { nm.classList.add('hidden'); nm.classList.remove('flex'); }
+                        }
+                        if (appState.initialized) {
+                            const sm = document.getElementById('setup-modal');
+                            if (sm) { sm.classList.add('hidden'); sm.classList.remove('flex'); }
+                        }
                         applyBrandLogo();
                         renderAll();
                         if (showFeedback) showToast('Data terbaru dari Cloud berhasil dimuat.', 'success');
@@ -3603,18 +4329,13 @@
             document.getElementById('settings-form').addEventListener('submit', handleSettingsSubmit);
             document.getElementById('setup-form').addEventListener('submit', handleSetupSubmit);
             document.getElementById('quick-deposit-form').addEventListener('submit', handleQuickDepositSubmit);
+            document.getElementById('nickname-form').addEventListener('submit', handleNicknameSubmit);
             document.getElementById('confirm-action-btn').addEventListener('click', () => {
                 if (typeof confirmCallback === 'function') confirmCallback();
             });
 
             renderAll();
-
-            // Tampilkan modal setup awal jika pertama kali digunakan
-            if (!appState.initialized) {
-                const sm = document.getElementById('setup-modal');
-                sm.classList.remove('hidden');
-                sm.classList.add('flex');
-            }
+            runAppIntroFlow();
 
             // Timer 1 detik untuk hitung mundur Gerbang Pendinginan 48 Jam
             countdownInterval = setInterval(() => {
